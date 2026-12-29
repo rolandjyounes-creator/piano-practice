@@ -51,6 +51,7 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 #ly .was{color:var(--gold)}#ly .is{color:var(--gold);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 #ly .run{color:transparent;background:linear-gradient(90deg,var(--gold) 50%,#fff 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;animation:fill var(--d) linear forwards;text-decoration-color:var(--gold)}@keyframes fill{to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){#ly .run{color:var(--gold);background:none}}
+#cal{width:100%;background:none;box-shadow:inset 0 0 0 2px #ffffff55}.play #cal{display:none}
 .end{margin:0;padding:8px 6px 12px;font-size:14px;color:#ddd3c8;text-align:right}
 </style>
 <section class="case" aria-label="Keyboard">
@@ -75,7 +76,8 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <div class="go"><button id="back">Back</button><button id="play">Play for me</button><button id="next">Next</button></div>
 <p id="heard" role="status" hidden></p>
 <button id="listen" aria-pressed="false">Listen to me</button>
-<div id="lvl" hidden><span>Microphone</span><div><i></i></div></div>
+<button id="cal">Tune my keyboard</button>
+<div id="lvl" hidden><span style="min-width:6.4em">Microphone</span><div><i></i></div></div>
 <p id="goal"></p>
 <div class="row" id="speeds"></div>
 <div id="seq"></div>
@@ -91,6 +93,7 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <li><b>Stars:</b> 1 star for Slow, 2 for Medium, 3 for Normal speed. 3 stars open the next line. Finishing slowly still gives 10 points. Only Listen to me gives stars.</li>
 <li>The key with a yellow outline is the next one.</li>
 <li><b>Long notes:</b> for a note of 2 counts or more, the yellow drains away after you press it. Hold the key until the yellow is gone. If you go on early, the page still follows you.</li>
+<li><b>Tune my keyboard:</b> do this once. Play the 8 white keys from C to C, and the page learns how your keyboard sounds. It then follows you better and ignores more voices. Tune again if you change the keyboard, its octave or its transpose.</li>
 <li><b>Talking:</b> the page ignores most voices, but singing a long steady note near the phone can still count. Stay close to the keyboard's speaker.</li>
 <li>Listening can't tell a low G from a high G, so check the yellow key yourself. Your sound stays on your phone and is not recorded.</li>
 <li>When you know a step, press <b>Play for me</b> on Slow and play along. It repeats until you press Stop.</li>
@@ -176,6 +179,7 @@ tune('Mouranatah (easy)',22,13,['17:2:4 19:2:4','18:2:4 22:2:4 20:2:4','17:2:4 1
 tune('The Godfather (easy)',22,13,['17:2:4 21:2:4 17:2:4','17:2:4 21:2:4','20:2:4 17:2:4','21:2:4 20:2:4 17:2:4','18:2:4 22:2:4','21:2:4 20:2:4'],[0,1,2,3,4,5,0,1,2,3]);const GOD=S.length-1;
 {const R=['Am Dm Am','Am Dm','E Am','Dm E Am','G C','Dm E'].map((x,l)=>x.split(' ').map((n,i)=>c(n,'Time: hold for 4 counts',i?0:l+1)));
 S.push({n:'The Godfather (chords)',lo:22,hi:13,end:'Count the white keys from the right end',steps:[...R.map((x,l)=>['Line '+(l+1),x]),['Whole song',[0,1,2,3,4,5,0,1,2,3].flatMap(l=>R[l])]]})}
+tune('Tune my keyboard',12,1,['8:1:1 7:2:1 6:3:1 5:1:1 4:2:1 3:3:1 2:4:1 1:5:1'],[0]);const TUNE=S.length-1;NOWORDS.push('Tune my keyboard');
 dress(20);
 const LEVELS=[[11,EASY,GOD,8,7,9,26],[4,10,5,2,12,18,20,22,21],[1,3,14,13,15,17,24,23,25],[16,6,0,GOD+1]],lev=i=>LEVELS.findIndex(a=>a.includes(i))+1; // easiest first
 // Today's practice: four small tasks picked once a day from what is already learned and what comes next.
@@ -205,7 +209,7 @@ const CATS=[['Church',[7,8,9,26,20,21,24,23,25,22,EASY,0,18,15]],['Christmas',[2
 const SP=[['Slow',50],['Medium',75],['Normal',100]];
 let st={s:11,p:0,i:0,v:0},timer=0,ac,mic=null;
 try{Object.assign(st,JSON.parse(localStorage.getItem('piano')||'{}'))}catch(e){}
-const fix=()=>{if(td>=0){const q=pr.day&&pr.day.t[td];if(!q||q[0]!==st.s||q[1]!==st.p)td=-1}if(!S[st.s])st.s=0;if(!S[st.s].steps[st.p])st.p=0;while(!isOpen(st.p)){st.p--;st.i=0}if(!S[st.s].steps[st.p][1][st.i])st.i=0;if(!SP[st.v])st.v=0};
+const fix=()=>{if(td>=0){const q=pr.day&&pr.day.t[td];if(!q||q[0]!==st.s||q[1]!==st.p)td=-1}if(!S[st.s]||st.s===TUNE&&!cal)st.s=11;if(!S[st.s].steps[st.p])st.p=0;while(!isOpen(st.p)){st.p--;st.i=0}if(!S[st.s].steps[st.p][1][st.i])st.i=0;if(!SP[st.v])st.v=0};
 const list=()=>S[st.s].steps[st.p][1];
 // Progress: r counts resets, so an older saved copy can never bring back points that were reset.
 let pr={r:0,pts:0,all:false,stars:{}},save=null;
@@ -229,6 +233,21 @@ const sound=()=>{const x=list()[st.i];x.keys.forEach(k=>tone(k[0],Math.max(.7,Ma
 const btn=(el,a,cur,fn)=>{el.innerHTML=a.map((x,i)=>`<button aria-pressed="${i===cur}">${x}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>fn(i))};
 // A note of 2 counts or more stays on screen after it is pressed, and its yellow drains away while it should be held.
 let hold=null;
+// Tuning: the person plays the 8 white keys from C to C once. own.d is how far their keyboard sounds from the page's notes (octave, transpose and tuning together).
+let own=null,cal=null;try{const v=JSON.parse(localStorage.getItem('piano-cal')||'null');if(v&&Number.isFinite(v.d)&&Math.abs(v.d)<50)own=v}catch(e){}
+const UP=[84,86,88,89,91,93,95,96];
+function calNote(o,b,e){
+  const p=e>.0015?pitch(b.subarray(2560),o.ctx.sampleRate):-1,still=p>=0&&Math.abs(p-o.pp)<.1;o.still=still?o.still+1:0;o.pp=p;
+  const c=cal.r,i=c.length,last=c[i-1];if(o.still<(i?6:10)||p<40||p>112)return;
+  if(i&&Math.abs(p-last)<.6)return;
+  if(i&&Math.abs(p-last-(UP[i]-UP[i-1]))>.45){if(o.still===16){if(++cal.bad>3||Math.abs(p-c[0])<.5){cal.r=[p];cal.bad=0;st.i=1;draw();tell('Starting again. Good C. Now press D.')}else tell('That was another key. Lift your fingers, then press '+list()[i].n+' (white key '+(8-i)+' from the right).')}return}
+  c.push(p);cal.lv=Math.max(cal.lv,e);cal.bad=0;
+  if(c.length<8){st.i=c.length;draw();tell('Good. Now press '+list()[st.i].n+'.');return}
+  const d=c.map((v,j)=>v-UP[j]).sort((a,b)=>a-b),m=(d[3]+d[4])/2;own={d:m};try{localStorage.setItem('piano-cal',JSON.stringify(own))}catch(z){}
+  const k=((Math.round(m)%12)+12)%12,t=m-Math.round(m),back=cal.back;cal=null;Object.assign(st,back);Object.assign(o,{lv:e,wait:true,peak:e,dip:e,at:performance.now(),last:'',hits:0,t0:0,fresh:false});draw();
+  const msg='Your keyboard is tuned! '+(k?'It is transposed, and I will follow it. ':Math.abs(t)>.12?'It sounds a little '+(t>0?'high':'low')+', and I will follow it. ':'');
+  tell(msg+'Now play '+list()[0].n+'.');const R=$('res');R.querySelector('b').textContent='✓';R.querySelector('span').textContent=msg;R.hidden=false;clearTimeout(rt);rt=setTimeout(()=>{R.hidden=true},5000)}
+function calEnd(){if(cal){Object.assign(st,cal.back);cal=null}}
 function holdOn(i,ms){clearInterval(hold&&hold.id);hold={i,ms,at:performance.now(),b:list()[i].b};hold.id=setInterval(drain,40)}
 function holdOff(){if(hold){clearInterval(hold.id);hold=null}}
 function drain(){if(!hold)return;const q=Math.max(0,1-(performance.now()-hold.at)/hold.ms);$('kb').style.setProperty('--l',(q*100).toFixed(1)+'%');
@@ -258,10 +277,11 @@ function paint(){
   let a0=st.i,a1=st.i;while(same(A[a0-1],x))a0--;while(same(A[a1+1],x))a1++;const tot=a1-a0+1,no=st.i-a0+(hold&&!timer?1:0);
   $('rep').innerHTML=tot>1?`Press ${x.n} ${tot} times <span aria-label="${no} done">${Array.from({length:tot},(_,i)=>`<i class="${i<no?'d':''}"></i>`).join('')}</span>`:'';
   lyrics();
+  $('cal').textContent=own?'Keyboard tuned ✓ Tune again':'Tune my keyboard';if(cal)$('goal').textContent='Press the 8 white keys, one at a time. Lift each finger before the next key.';
   $('play').textContent=timer?'Stop':'Play for me';
   try{localStorage.setItem('piano',JSON.stringify(st))}catch(e){}
 }
-function stop(){flush();holdOff();clearTimeout(timer);timer=0;if(mic){mic.last='';mic.hits=0;mic.t0=0;mic.wait=false;mic.fresh=false}}
+function stop(){if(cal){calEnd();if(mic){mic.wait=false}}flush();holdOff();clearTimeout(timer);timer=0;if(mic){mic.last='';mic.hits=0;mic.t0=0;mic.wait=false;mic.fresh=false}}
 function run(){holdOff();if(list()[st.i].b>=2)holdOn(st.i,list()[st.i].b*beat());timer=setTimeout(()=>{st.i=(st.i+1)%list().length;run();draw();sound()},list()[st.i].b*beat())}
 const move=d=>{stop();if(d>0){if(st.i===list().length-1&&td>=0){st.i=0;const m=count();keep();draw();tell(m);return}step(isOpen(st.p+1))}else st.i=Math.max(0,st.i-1);draw();sound()};
 $('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);
@@ -274,7 +294,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mic)end
 const NM=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const tell=t=>{$('heard').hidden=!t;$('heard').textContent=t||''};
 function endMic(t){
-  flush();holdOff();
+  flush();holdOff();if(cal){calEnd();setTimeout(draw,0)}
   if(mic){clearInterval(mic.id);mic.stream.getTracks().forEach(x=>x.onended=null);mic.stream.getTracks().forEach(x=>x.stop());mic.ctx.close().catch(()=>{});mic=null}session('playback');
   document.body.classList.remove('play');$('lvl').hidden=true;$('listen').textContent='Listen to me';$('listen').setAttribute('aria-pressed','false');tell(t)}
 function pitch(b,sr){
@@ -286,19 +306,19 @@ function pitch(b,sr){
   return -1}
 // When older notes still ring, pitch() hears a mix. newest() compares the last 64 ms with the moment before and names the note that has just been added.
 const NW=3072,PV=4096,hann=n=>Float32Array.from({length:n},(_,i)=>(1-Math.cos(2*Math.PI*i/n))/n),H1=hann(NW),H2=hann(PV);
-function newest(t,sr,ring){
+function newest(t,sr,ring,tu){
   const L=t.length,A=[],D=[],amp=(o,h,w)=>{const c=2*Math.cos(w);let a=0,b=0;for(let i=0;i<h.length;i++){const z=c*a-b+t[o+i]*h[i];b=a;a=z}return Math.sqrt(Math.max(0,a*a+b*b-c*a*b))};
-  let top=0;for(let n=45;n<=115;n++){const w=2*Math.PI*440*2**((n-69)/12)/sr,x=amp(L-NW,H1,w);A[n]=x;top=Math.max(top,x);D[n]=Math.max(0,x-amp(L-NW-PV,H2,w))}
+  let top=0;for(let n=45;n<=115;n++){const w=2*Math.PI*440*2**((n-69+tu)/12)/sr,x=amp(L-NW,H1,w);A[n]=x;top=Math.max(top,x);D[n]=Math.max(0,x-amp(L-NW-PV,H2,w))}
   let best=-1,v=0;for(let n=45;n<=96;n++){const z=D[n]+.6*D[n+12]+.4*D[n+19];if(z>v){v=z;best=n}}
   if(best<0||v<.8*top)return -1;
   // It must be a clear tone, not room noise.
   let e=0;for(let i=L-NW;i<L;i++)e+=t[i]*t[i];const x=Math.max(A[best],A[best+12],A[best+19]);if(!(2*x*x>.25*e/NW&&x>4e-4))return -1;
   // Only useful while the last key still rings: otherwise pitch() is enough, and talking must not get in this way.
-  const w=2*Math.PI*440*2**((ring-69)/12)/sr;return Math.max(amp(L-NW-PV,H2,w),amp(L-NW-PV,H2,2*w))>.12*top?best:-1}
-function classes(f,hz){
-  const at=n=>{const c=440*2**((n-69)/12)/hz;let v=-200;for(let i=Math.round(c)-1;i<=Math.round(c)+1;i++)v=Math.max(v,f[i]);return v};
+  const w=2*Math.PI*440*2**((ring-69+tu)/12)/sr;return Math.max(amp(L-NW-PV,H2,w),amp(L-NW-PV,H2,2*w))>.12*top?best:-1}
+function classes(f,hz,tu=0,sh=0){
+  const at=n=>{const c=440*2**((n-69+tu)/12)/hz;let v=-200;for(let i=Math.round(c)-1;i<=Math.round(c)+1;i++)v=Math.max(v,f[i]);return v};
   const v=[];for(let n=47;n<=80;n++)v[n]=at(n);const top=Math.max(...v.slice(48,80)),out=new Set();out.loud=new Set();
-  for(let n=48;n<80;n++)if(v[n]>top-20&&v[n]>v[n-1]+4&&v[n]>v[n+1]+4){out.add(n%12);if(v[n]>top-13)out.loud.add(n%12)}return out}
+  for(let n=48;n<80;n++)if(v[n]>top-20&&v[n]>v[n-1]+4&&v[n]>v[n+1]+4){const q=((n-sh)%12+12)%12;out.add(q);if(v[n]>top-13)out.loud.add(q)}return out}
 function hear(){
   const o=mic,x=list()[st.i],want=x.keys.map(k=>k[0]%12);
   o.an.getFloatTimeDomainData(o.t);
@@ -307,6 +327,7 @@ function hear(){
   if(o.ctx.state!=='running')o.ctx.resume().catch(()=>{});
   if(e>1e-6){o.alive=Date.now();if(e>.004)tries=0}else if(Date.now()-o.alive>1500){revive();return}
   if(e>.0012)o.quiet=Date.now();else if(Date.now()-o.quiet>8000){o.quiet=Date.now();tell('I hear almost nothing. Turn the keyboard volume up and put the phone near its speaker.')}
+  if(cal){calNote(o,b,e);return}
   let q=0;for(let i=3328;i<4096;i++)q+=b[i]*b[i];q=Math.sqrt(q/768);const now=performance.now();
   // After a finished line, wait for the last note to fade (or a clear new press) before the next try can start.
   if(o.wait){o.peak=Math.max(o.peak*.995,q);o.dip=Math.min(o.dip,q);
@@ -321,20 +342,21 @@ function hear(){
   // So a note that fits all this counts at once, and any other has to hold still for much longer.
   let p=-1,need=4;const fam=want.length===1;
   if(fam){
-    p=pitch(b.subarray(2560),o.ctx.sampleRate);if(p>=0&&Math.abs(p-Math.round(p))>.25)p=-1;
+    p=pitch(b.subarray(2560),o.ctx.sampleRate);const tu=own?own.d:myTune(),sh=Math.round(tu),raw=p;if(p>=0)p-=tu;const off=p<0?0:p-Math.round(p);if(Math.abs(off)>.46)p=-1;
     const still=p>=0&&Math.abs(p-o.pp)<.1;o.still=still?o.still+1:0;o.pp=p;
-    let m=Math.round(p);const at=m=>Math.round((m-x.keys[0][0])/12),known=m=>oct.length>3&&oct.filter(v=>v===at(m)).length>=oct.length*.6&&e>o.lv*.2;
+    let m=Math.round(p);const at=m=>Math.round((m-x.keys[0][0])/12),known=m=>(own?at(m)===0:oct.length>3&&oct.filter(v=>v===at(m)).length>=oct.length*.6)&&e>o.lv*.2;
     ok=p>=0&&m%12===want[0];got=p>=0&&o.still>5&&known(m)?NM[m%12]:'';
-    o.yh=ok?(still?o.yh+1:1):0;let go=ok&&o.yh>=(known(m)?2:oct.length>5?16:9);
-    if(!go&&o.last&&want.join()!==o.last&&now-o.at<7000){const z=newest(o.t,o.ctx.sampleRate,o.lp),hit=z>=0&&z%12===want[0];o.nh=hit?o.nh+1:Math.max(0,o.nh-1);if(hit){ok=true;m=z;go=o.nh>=3}}
-    need=go?0:1e9;o.m=m;o.a=at(m)}
-  else{o.an.getFloatFrequencyData(o.f);const c=classes(o.f,o.ctx.sampleRate/o.an.fftSize);const fine=new Set(want.flatMap(w=>[w,(w+7)%12,(w+4)%12]));ok=want.every(w=>c.has(w))&&[...c.loud].every(l=>fine.has(l));got=[...c].sort((a,b)=>a-b).map(w=>NM[w]).join(' ')}
+    o.yh=ok?(still?o.yh+1:1):0;let go=ok&&o.yh>=(known(m)&&Math.abs(off)<.25?2:own||oct.length>5?16:9);
+    if(!go&&o.last&&want.join()!==o.last&&now-o.at<7000){let z=-1,hit=false;for(const u of own||tun.length>2?[tu-sh]:[0,.3,-.3]){z=newest(o.t,o.ctx.sampleRate,o.lp+sh,u);if(z>=0)z-=sh;hit=z>=0&&z%12===want[0];if(hit)break}o.nh=hit?o.nh+1:Math.max(0,o.nh-1);if(hit){ok=true;m=z;go=o.nh>=3}}
+    o.rh=!go&&tu&&!own&&raw>=0&&Math.abs(raw-Math.round(raw))<.25&&Math.round(raw)%12===want[0]&&Math.abs(raw-o.rp)<.1?(o.rh||0)+1:0;o.rp=raw;const other=o.rh>=16;if(other){ok=go=true;m=Math.round(raw)}
+    need=go?0:1e9;o.m=m;o.a=at(m);o.off=other?raw-m:ok&&p>=0&&m===Math.round(p)?off+tu:null;$('lvl').firstElementChild.textContent=p>=0&&o.still>2?'Hearing '+NM[Math.round(p)%12]:'Microphone'}
+  else{o.an.getFloatFrequencyData(o.f);let c;const fine=new Set(want.flatMap(w=>[w,(w+7)%12,(w+4)%12]));const sh=own?Math.round(own.d):0;for(const u of own?[own.d-sh]:tun.length>2?[myTune()]:[0,.3,-.3]){const k=classes(o.f,o.ctx.sampleRate/o.an.fftSize,u,sh);c=c||k;if(want.every(w=>k.has(w))&&[...k.loud].every(l=>fine.has(l))){ok=true;c=k;break}}ok=!!ok;got=[...c].sort((a,b)=>a-b).map(w=>NM[w]).join(' ')}
   // Repeated notes can blur into one: if the note after them is already sounding, count up to 2 missed ones.
   let nj=st.i+1;while(list()[nj]&&list()[nj].keys[0][0]%12===want[0])nj++;
   const nx=list()[nj],jump=!ok&&want.length===1&&want.join()===o.last&&nx&&nj-st.i<=2&&got===NM[nx.keys[0][0]%12];
   if(jump||(ok&&(o.fresh||(st.i>0&&want.join()!==o.last)))){
     if(++o.hits>=need){
-      if(fam&&!jump){o.lp=o.m;oct.push(o.a);if(oct.length>10)oct.shift();try{localStorage.setItem('piano-oct',JSON.stringify(oct))}catch(z){}}o.lv=o.lv?o.lv*.8+e*.2:e;o.nh=o.yh=0;
+      if(fam&&!jump){if(o.off!=null&&!own){tun.push(o.off);if(tun.length>9)tun.shift();try{localStorage.setItem('piano-tune',JSON.stringify(tun))}catch(z){}}o.lp=o.m;if(!own)oct.push(o.a);if(oct.length>10)oct.shift();try{localStorage.setItem('piano-oct',JSON.stringify(oct))}catch(z){}}o.lv=o.lv?o.lv*.8+e*.2:e;o.nh=o.yh=0;
       if(st.i===0)o.t0=now;if(jump)st.i=nj;
       o.gap=Math.max(80,Math.min(600,list()[st.i].b*300)); // no second press sooner than half the note's real length
       o.last=list()[st.i].keys.map(k=>k[0]%12).join();o.hits=0;o.low=q;o.at=now;o.fresh=false;
@@ -343,6 +365,8 @@ function hear(){
       else{o.wait=true;o.peak=q;o.dip=q;if(n.b>=2){o.pend=sec;draw();tell('Yes! Last one, keep holding '+n.n)}else finish(sec)}if(!st.i)o.t0=0}}
   else{o.hits=0;if(!ok&&got&&!(hold&&got===NM[list()[hold.i].keys[0][0]%12])&&(o.fresh||(!o.last&&st.i>0))&&now-o.at>700&&Date.now()-o.said>400){o.said=Date.now();tell('I hear '+got+'. Play '+x.n+' ('+x.keys.map(k=>NM[k[0]%12]).join(' ')+')')}}
 }
+let tun=[];try{const v=JSON.parse(localStorage.getItem('piano-tune')||'[]');if(Array.isArray(v))tun=v.filter(x=>Number.isFinite(x)&&Math.abs(x)<=.5).slice(-9)}catch(e){}
+const myTune=()=>{if(tun.length<3)return 0;const m=[...tun].sort((a,b)=>a-b)[tun.length>>1];return Math.abs(m)<.12?0:m}; // small differences are normal, so they are ignored
 let oct=[];try{const v=JSON.parse(localStorage.getItem('piano-oct')||'[]');if(Array.isArray(v))oct=v.filter(Number.isFinite).slice(-10)}catch(e){}
 let rt=0;
 function finish(sec){
@@ -359,7 +383,8 @@ function finish(sec){
 const goalNext=(k,h)=>{const [a,b]=k.split('-').map(Number);return S[a].steps[b][1].slice(0,-1).reduce((z,x)=>z+x.b*.6,0)*[2,4/3,1][h]*1.45+.6};
 $('dayb').onclick=()=>{const d=$('day');d.hidden=!d.hidden;$('dayb').setAttribute('aria-expanded',!d.hidden)};
 $('day').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();goTask(b.id==='go'?left():+b.dataset.t);$('day').hidden=true;$('dayb').setAttribute('aria-expanded',false);keep();draw();tell(TASK[td]+': play it '+NEED[td]+(NEED[td]>1?' times':' time')+'. Tap Listen to me to start.');$('listen').scrollIntoView({block:'center'})};
-$('again').onclick=()=>{stop();st.i=0;draw();tell('Ready. Play '+list()[0].n+'.')};
+$('cal').onclick=async()=>{if(!mic)await $('listen').onclick();if(!mic)return;stop();cal={r:[],bad:0,lv:0,back:{s:st.s,p:st.p,i:0}};st.s=TUNE;st.p=st.i=0;Object.assign(mic,{still:0,pp:-1});draw();tell('Turn off rhythm and Sustain. Press C, white key 8 from the right. Then follow the yellow keys, one at a time.')};
+$('again').onclick=()=>{if(cal){cal.r=[];cal.bad=0;st.i=0;draw();tell('Start from C, white key 8 from the right.');return}stop();st.i=0;draw();tell('Ready. Play '+list()[0].n+'.')};
 $('open').onclick=()=>{pr.all=true;keep();draw()};
 let wt=0;$('own').oninput=()=>{const v=$('own').value.slice(0,2000),n=S[st.s].n;if(n.startsWith('Mouranatah'))pr.words=v;else(pr.mine=pr.mine||{})[n.replace(/ \(.*/,'')]=v;try{localStorage.setItem('piano-progress',JSON.stringify(pr))}catch(e){}lyrics();clearTimeout(wt);wt=setTimeout(keep,900)};
 let sure=0;$('reset').onclick=()=>{const b=$('reset');if(!sure){sure=setTimeout(()=>{sure=0;b.textContent='Reset my points'},4000);b.textContent='Tap again to erase everything';return}
