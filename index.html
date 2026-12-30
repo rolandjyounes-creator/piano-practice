@@ -22,7 +22,7 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 #day{background:var(--deep);border-radius:12px;padding:14px;display:grid;gap:8px}#day[hidden]{display:none}#day p{margin:0;font-size:16px}
 #day button{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;text-align:left;background:var(--felt);line-height:1.25}#day button small{display:block;font-size:14px;font-weight:400;color:#ffdfe3}#day button b{width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:15px}#day .ok b{background:var(--gold);color:#2b1d00}#day #go{display:block;text-align:center;background:var(--gold);color:#2b1d00;min-height:54px;font-size:18px}
 #songs button small{display:block;font-size:13px;font-weight:400;line-height:1.2}
-#cats{display:grid;grid-template-columns:repeat(4,auto);border-bottom:2px solid var(--deep)}#cats button{background:none;border-radius:0;padding:6px 2px;font-size:16px;border-bottom:4px solid transparent;margin-bottom:-2px}#cats button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+#cats{display:grid;grid-template-columns:repeat(5,auto);border-bottom:2px solid var(--deep)}#cats button{background:none;border-radius:0;padding:6px 2px;font-size:16px;border-bottom:4px solid transparent;margin-bottom:-2px}#cats button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
 #songs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}#songs button{flex:none}
 #steps button{display:grid;justify-items:center;line-height:1.25}#steps small{font-size:15px;font-weight:400;letter-spacing:1px}#steps [aria-disabled=true]{opacity:.62}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1 1 auto}
@@ -58,6 +58,9 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 #prog .hd{position:sticky;top:0;z-index:2;background:var(--felt);padding:16px 0 10px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}#prog h2{margin:0;font-size:22px}#prog h3{margin:18px 0 8px;font-size:17px;color:var(--gold)}#prog #pgp{margin:0 0 10px;font-size:16px}
 #pgl button{position:relative;overflow:hidden;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;text-align:start;background:var(--deep);padding-bottom:14px}#pgl small{font-size:15px;font-weight:400;white-space:nowrap}#pgl i{position:absolute;left:0;bottom:0;height:5px;width:var(--w);background:var(--gold)}
 #pgc{width:100%;background:var(--gold);color:#221a08}#pgt{width:100%;height:120px;margin-top:10px;font-size:16px}
+:root{--blue:#8fd0ff}#hlab{margin:0 0 6px;font-size:16px}#hands{flex-wrap:nowrap}#hands button{padding:8px 6px}#hbox[hidden],.play #hbox{display:none}
+#kbl{display:grid;grid-template-columns:auto repeat(5,1fr);gap:0 0;height:84px;margin:0 0 10px;align-items:stretch}#kbl[hidden]{display:none}#kbl b{align-self:center;color:var(--blue);font-size:16px;line-height:1.2;padding:0 12px 0 6px}#kbl .w{min-width:0;padding-bottom:5px}#kbl .on{background:var(--blue)}#kbl .hd{background:linear-gradient(#8fd0ff66,#8fd0ff66),var(--key)}#kbl .f{background:#0b4a75;margin-bottom:2px}
+#say .lf{color:var(--blue);font-weight:600}
 .end{margin:0;padding:8px 6px 12px;font-size:14px;color:#ddd3c8;text-align:right}
 </style>
 <section class="case" aria-label="Keyboard">
@@ -66,7 +69,7 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <div id="staff" role="img" aria-label="Music staff with the clé de sol. The yellow note is the one to play."></div>
 <p id="rep"></p>
 <div id="ly" lang="mul" dir="auto"></div>
-<div id="kb"></div><p class="end" id="end"></p></section>
+<div id="kbl" hidden></div><div id="kb"></div><p class="end" id="end"></p></section>
 <style>
 .ctl{padding:16px;display:grid;gap:12px}
 .go{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.go button{min-height:58px;font-size:18px}
@@ -87,6 +90,7 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <div id="lvl" hidden><span style="min-width:6.4em">Microphone</span><div><i></i></div></div>
 <p id="goal"></p>
 <div class="row" id="speeds"></div>
+<div id="hbox"><p id="hlab">Hands (optional)</p><div class="row" id="hands"></div></div>
 <div id="seq"></div>
 <div id="mine" hidden><label for="own">Words of Mouranatah: type or paste the chorus, one line for each of the 4 lines</label><textarea id="own" rows="4" dir="auto" autocomplete="off"></textarea></div></section>
 <section class="tips"><h2>How to use it</h2><ul>
@@ -102,12 +106,13 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <li>The key with a yellow outline is the next one.</li>
 <li><b>Long notes:</b> for a note of 2 counts or more, the yellow drains away after you press it. Hold the key until the yellow is gone. If you go on early, the page still follows you.</li>
 <li><b>Tune my keyboard:</b> do this once. Play the 8 white keys from C to C, and the page learns how your keyboard sounds. It then follows you better and ignores more voices. Use the piano sound (000) and no rhythm while you tune. After that you can try other sounds and a soft rhythm. Tune again if you change the keyboard, its octave or its transpose.</li>
+<li><b>Left hand (optional):</b> under the speeds, choose Right, Left or Both. First learn a song with Right. Then play Left alone: a few low, slow notes. Then Both: blue is the left hand, yellow is the right. The stars for each are counted separately, so nothing you did is lost. Tune your keyboard first, and use the piano sound (000) with no rhythm.</li>
 <li><b>My progress:</b> shows all your songs: finished, started and not started. Tap a song to continue it. <b>Copy my progress</b> also gives a link that brings your stars to another phone.</li>
 <li><b>Talking:</b> the page ignores most voices, but singing a long steady note near the phone can still count. Stay close to the keyboard's speaker.</li>
 <li>Listening can't tell a low G from a high G, so check the yellow key yourself. Your sound stays on your phone and is not recorded.</li>
 <li>When you know a step, press <b>Play for me</b> on Slow and play along. It repeats until you press Stop.</li>
-<li><b>Mass chants:</b> Qadishat Aloho, Lbaitokh Aloho and Bnuhrokh are traditional Syriac Maronite melodies. The notes follow the <a href="https://www.sjmaronite.org/files/liturgy/Music_Book.pdf">Maronite Music Book</a> (2012), and the finger numbers and speed are suggestions, so follow your choir. The Arabic hymns come from the same book and from <a href="https://irp.cdn-website.com/7490b026/files/uploaded/Liturgical+RItes+2016+2020+2025.pdf">Liturgical Music for the Maronite Church</a>. Where no words show, add your own in the white box under the notes.</li>
-<li>Songs are in groups: Church, Christmas, Easy and Classics. The easiest are first. Swipe the names sideways to see them all.</li>
+<li><b>Mass chants:</b> Qadishat Aloho, Lbaitokh Aloho and Bnuhrokh are traditional Syriac Maronite melodies. The notes follow the <a href="https://www.sjmaronite.org/files/liturgy/Music_Book.pdf">Maronite Music Book</a> (2012), and the finger numbers and speed are suggestions, so follow your choir. The Arabic hymns come from the same book and from <a href="https://irp.cdn-website.com/7490b026/files/uploaded/Liturgical+RItes+2016+2020+2025.pdf">Liturgical Music for the Maronite Church</a>. The Mass group follows the same book, nos. 11, 19, 22, 25, 39, 40, 43, 45, 46, 48 and 49. In Arabic your choir may sing small notes differently. Where no words show, add your own in the white box under the notes.</li>
+<li>Songs are in groups: Mass (the parts sung every week), Hymns, Christmas, Easy and Classics. The easiest are first. Swipe the names sideways to see them all.</li>
 <li><b>The Godfather</b> has the chords only, not the tune: hum it, or play along with the song. Start with the easy one, one finger.</li>
 <li><b>Mouranatah (easy)</b> uses one finger of your left hand: press one key, count to 4 and sing. When it feels easy, go to the full Mouranatah.</li>
 <li>In Mouranatah, learn the chords first (Am, F, then G, C, then Dm, E), then play Line 1 to Line 4. Every chord gets 4 counts here, to keep practice simple. When you sing, follow the words.</li>
@@ -137,7 +142,7 @@ const S=[{n:'Mouranatah',lo:22,hi:13,end:'Count the white keys from the right en
 const cnt=b=>b<1?'Time: quick':b===1?'Time: 1 count':b===1.5?'Time: 1 and a half counts':'Time: hold for '+b+' counts';
 const tune=(n,lo,hi,rows,order,words)=>{const ls=rows.map((x,l)=>x.split(' ').map((q,i)=>{const [k,f,b]=q.split(':'),d=parseInt(k),h=k.endsWith('#');
   return {n:nm(d)+(h?'♯':''),cue:(words?(w=>w==='~'?'(same word) ':'"'+w+'" ')(words[l].split(' ')[i]):'')+cnt(+b),line:i?0:l+1,b:+b,keys:[[midi(d)+(h?1:0),+f]],t:h?'Black key just right of white key '+d:'White key '+d+' from the right'}}));
-  S.push({n,lo,hi,end:hi===1?'Right end of your keyboard':'Count the white keys from the right end',steps:[...ls.map((l,i)=>['Line '+(i+1),l]),['Whole song',order.flatMap(i=>ls[i])]]})};
+  S.push({n,lo,hi,end:hi===1?'Right end of your keyboard':'Count the white keys from the right end',ord:order,steps:[...ls.map((l,i)=>['Line '+(i+1),l]),['Whole song',order.flatMap(i=>ls[i])]]})};
 tune("Jingle Bells",12,1,["6:3:1 6:3:1 6:3:2 6:3:1 6:3:1 6:3:2 6:3:1 4:5:1 8:1:1.5 7:2:.5 6:3:4", "5:4:1 5:4:1 5:4:1.5 5:4:.5 5:4:1 6:3:1 6:3:1 6:3:.5 6:3:.5 6:3:1 7:2:1 7:2:1 6:3:1 7:2:2 4:5:2", "5:4:1 5:4:1 5:4:1.5 5:4:.5 5:4:1 6:3:1 6:3:1 6:3:.5 6:3:.5 4:5:1 4:5:1 5:4:1 7:2:1 8:1:4"],[0, 1, 0, 2]);
 tune("Silent Night",15,5,["11:3:1.5 10:4:.5 11:3:1 13:1:3 11:3:1.5 10:4:.5 11:3:1 13:1:3", "7:5:2 7:5:1 9:3:3 8:4:2 8:4:1 11:1:3", "10:2:2 10:2:1 8:4:1.5 9:3:.5 10:2:1 11:3:1.5 10:4:.5 11:3:1 13:1:3", "7:4:2 7:4:1 5:5:1.5 7:4:.5 9:2:1 8:3:3 6:5:3", "8:5:1.5 11:3:.5 13:1:1 11:5:1.5 12:4:.5 14:2:1 15:1:5"],[0, 1, 2, 2, 3, 4]);
 tune("Twinkle Twinkle",12,1,["8:1:1 8:1:1 4:4:1 4:4:1 3:5:1 3:5:1 4:4:2", "5:4:1 5:4:1 6:3:1 6:3:1 7:2:1 7:2:1 8:1:2", "4:5:1 4:5:1 5:4:1 5:4:1 6:3:1 6:3:1 7:2:2"],[0, 1, 2, 2, 0, 1]);
@@ -199,8 +204,50 @@ tune('البنت الشلبية',12,1,['6:4:.5 8:2:.5 10:1:1 6:4:.5 6:4:.5 6:4:1
 tune('أبانا الذي',12,1,['6:3:6 7:2:1 6:3:1 5:4:1 6:3:.5 7:2:.5 6:3:2', '6:3:6 7:2:1 8:1:1 7:2:1 6:3:.5 7:2:.5 8:1:2', '6:3:6 7:2:1 6:3:1 5:4:1 6:3:.5 7:2:.5 6:3:2', '6:3:6 7:2:1 8:1:1 7:2:1 6:3:.5 7:2:.5 8:1:2', '6:3:6 7:2:1 6:3:1 5:4:1 6:3:.5 7:2:.5 6:3:2', '6:3:6 7:2:1 8:1:1 7:2:1 6:3:.5 7:2:.5 8:1:2'],[0,1,2,3,4,5]);const ABA=S.length-1;WORDS['أبانا الذي']=[['أبانا\u2005الذي\u2005في\u2005السَّمَوات. لِيَتَقَدَّسْ ~ إسمُكَ ~ ~ ~', 'لِيَأتِ\u2005مَلَكوتُكْ.\u2005لِتَكُنْ\u2005مَشيئَتُكْ.\u2005كما\u2005في\u2005السَّماء كَذَلِكْ ~ عَلَى ~ ~ الأرضْ', 'خُبزَنا كَفافَنا أعطِنا ~ ~ ~ اليَومْ', 'واغفِرْ\u2005لنا\u2005ذُنوبَنا\u2005كما\u2005نَغفِرْ\u2005نَحنُ\u2005أيضاً لِلمُذنِبينَ ~ إلَينا ~ ~ ~', 'ولا\u2005تُدخِلنا\u2005في\u2005تَجرِبَةْ.\u2005لَكِنْ نَجِّنا مِنَ الشِّرّيرْ ~ ~ ~', 'لأنَّ\u2005لكَ\u2005المُلكْ\u2005والقوّةْ\u2005والمَجدْ\u2005إلى الأبَدِ ~ ~ آمينْ ~ ~'],{}];
 // Regent Square, Henry Smart 1867 (public domain; checked against Mutopia 2008/02/19-1288), moved from B♭ to C. The Arabic words are by Rizkallah Halabi (1910-1989), so they are not included.
 tune('ليلة الميلاد هيا',15,5,['11:2:1 13:1:1 8:5:1 11:2:1 6:5:1.5 7:4:.5 8:3:1 11:1:1', '10:4:1 10:4:1 11:3:1 8:5:1 11:3:1 12:2:1 13:1:2', '11:2:1 13:1:1 8:5:1 11:2:1 6:5:1.5 7:4:.5 8:3:1 9:2:1', '8:3:1 9:2:1 10:1:1 9:2:.5 8:3:.5 9:3:1 10:2:1 11:1:2', '7:5:1.5 7:5:.5 9:3:1 11:1:1 6:5:1.5 7:4:.5 8:3:1 10:1:1', '5:5:1 6:4:1 7:3:1 8:2:1 8:2:1 9:1:1 8:2:2'],[0,1,2,3,4,5]);const LAY=S.length-1;
+// Everyday Maronite Mass. Traditional tunes read from the Maronite Music Book (2012), nos. 19, 46A, 25, 22A, 40A, 45, 48; hymns credited there to a living composer are left out.
+tune('قال الربُّ',15,8,['14:1:1 12#:3:2 11:4:2 12#:3:2','12#:3:1 12#:3:1 12#:3:1 12#:3:1 11:4:1 12#:3:1 13:2:1 14:1:1 12#:3:1 12#:3:1 11:4:2 12#:3:2','12#:3:1 12#:3:1 12#:3:1 12#:3:1 11:4:1 12#:3:1 13:2:1 14:1:1 11:4:1 11:4:1 12#:3:2 12#:3:1 13:2:1 14:1:1 13:2:1 12#:3:2','12#:3:1 12#:3:1 12#:3:1 11:4:1 12#:3:1 12#:3:1 13:2:1 14:1:1 13:2:2 14:1:1 12#:3:1 12#:3:1 11:4:1 12#:3:2','12#:3:1 11:4:1 10:5:1 10:5:1 10:5:1 10:5:1 10:5:1 10:5:1 10:5:1 10:5:1 11:4:1 10:5:1 12#:3:2','12#:3:1 12#:3:1 12#:3:1 12#:3:1 11:4:1 12#:3:1 13:2:1 14:1:1 11:4:1 11:4:1 12#:3:2','12#:3:1 11:4:1 12#:3:1 13:2:1 14:1:1 14:1:1 13:2:2 14:1:1 12#:3:1 12#:3:.5 11:4:.5 12#:3:.5 13:2:.5 14:1:4'],[0,1,2,3,4,5,6]);const QAL=S.length-1;
+tune('Ehno Ehno (Bread of Life)',15,8,['14:1:1 13:2:1 12:3:2 12:3:1 12:3:1 11:4:1 11:4:1 12:3:1 13:2:1','14:1:1 13:2:1 12:3:2 12:3:2 11:4:1 11:4:1 12:3:1 11:4:1 13:2:2','14:1:1 13:2:1 14:1:1 13:2:1 12:3:1 11:4:1 12:3:1 13:2:1 12:3:1 13:2:1 14:1:4'],[0,1,2]);
+WORDS['Ehno Ehno (Bread of Life)']=[['Eh- no eh- no lah- mo dha- yeh ~','eh- mar mo- ran kool do- khel ~ lee','bhai- mo- noo- to nee- ~ rat ha- yeh ~ ~'],{}];
+tune('Msheeho Natareh (Incense, البخور)',15,8,['12:1:1 12:1:1 12:1:1 12:1:1 11:2:1 11:2:1 12:1:2 12:1:1 12:1:1 12:1:1 11:2:1 10:3:2 10:3:2 11:2:2','12:1:1 11:2:1 10:3:1 11:2:1 10:3:1 10:3:1 11:2:2 10:3:1 10:3:1 11:2:1 12:1:1 11:2:2 10:3:2 10:3:1','12:1:1 11:2:1 10:3:1 11:2:1 10:3:1 10:3:1 10:3:1 10:3:1 10:3:1 11:2:1 10:3:1 10:3:2','10:3:1 10#:4:1 8:5:2 10#:4:1 10:3:1 11:2:1 10#:4:1 10:3:1 11:2:1 12:1:4','12:1:1 11:2:1 10:3:1 11:2:1 10:3:1 10:3:2 10:3:1 10:3:1 10:3:1 10:3:1 11:2:1 11:2:1 12:1:2','12:1:1 11:2:1 10:3:1 10:3:1 10:3:1 10:3:1 10:3:1 10:3:1 11:2:1 10:3:1 10:3:2','10:3:1 10:3:1 10:3:1 10#:4:1 8:5:2 10#:4:1 10:3:1 11:2:1 10#:4:1 10:3:1 11:2:1 12:1:4'],[0,1,2,3,1,4,5,6]);
+tune('Lmaryam Yoldat Aloho (لمريم)',15,8,['11:4:1 11:4:1 12:3:1 13:2:2','13:2:1 13:2:1 12:3:1 14:1:1 13:2:1 12:3:1 12:3:1 11:4:1 11:4:1 12:3:1 13:2:2','11#:3:1 11#:3:1 11#:3:1 11#:3:1 11#:3:1 11#:3:1 11#:3:1 11#:3:1 11:2:1 11#:3:1 10#:4:2','11:4:1 11:4:1 11:4:1 11:4:1 11:4:1 11:4:1 12:3:1 11:4:.5 11#:5:.5 11:4:1 12:3:1 13:2:2'],[0,1,1,2,3]);
+tune("Bo'ooto dMor Yaqoob (كسر الخبز)",15,8,['14:1:1 12:3:2 13:2:1 12:3:1 11:4:2 12:3:1 13:2:1 14:1:2','10:4:1 10:4:1 10:4:1 10#:5:1 10:4:1 11:3:1 12:2:2 13:1:1 12:2:1 11:3:2 12:2:1 13:1:1 14:1:2','12:3:1 12:3:1 13:2:2 14:1:3'],[0,1,2,0,1,2]);
+tune('عساكرُ السما',15,8,['14:1:1 12#:3:2 14:1:1 13:2:1 12#:3:1 11:4:1 12#:3:1 13:2:1 14:1:3','14:1:1 10:4:4 9:5:4 10:4:1 9:5:1 10:4:1 11:3:1 12#:2:4','10:4:1 9:5:1 10:4:1 11:3:1 12#:2:2 13:1:2 14:1:3','12#:3:2 11:4:2 12#:3:2 13:2:2 14:1:4'],[0,1,2,0,1,2,0,1,2,3]);
+tune('Qabel Moran (تذكار الموتى)',15,8,['14:1:1 14:1:1 14:1:1 13:2:1 12#:3:2 12#:3:2 13:2:2','13:2:1 13:2:1 14:1:1 13:2:1 12#:3:2 12#:3:1 13:2:1 14:1:2','11:4:1 11:4:1 11:4:1 11:4:1 12#:3:2 13:2:1 14:1:1 13:2:2','13:2:1 13:2:1 14:1:1 13:2:1 12#:3:2 12#:3:1 13:2:1 14:1:4'],[0,1,2,3]);
 dress(20);
-const LEVELS=[[11,ABA,EASY,GOD,8,7,9,26],[LAY,4,10,5,2,12,18,20,22,21],[SHA,1,3,14,13,15,17,24,23,25],[16,6,0,GOD+1]],lev=i=>LEVELS.findIndex(a=>a.includes(i))+1; // easiest first
+// Optional left hand: one low note at a time, "letter:counts" for each line, "-" is a rest. The hand stays on five keys. In the Syriac chants it follows the simple chords (D, G, A) printed in the Maronite Music Book where there are any; the rest is a plain practice part.
+const LEFT_MASS={'قال الربُّ':['-:1 D:6','D:4 G:4 D:6','D:4 G:4 E:4 A:4 D:2','D:8 A:2 D:6','D:10 G:2 D:2','D:4 G:6 D:2','D:6 A:2 D:2 A:2 D:4'],'Ehno Ehno (Bread of Life)':['D:6 G:4','D:6 G:4 A:2','D:8 A:2 D:4'],'Msheeho Natareh (Incense, البخور)':['F:4 C:2 F:10 C:2','F:6 C:2 F:2 G:2 C:2 D:3','-:1 G:2 C:2 F:4 C:2 F:2','F:2 D:4 G:2 C:2 F:4','-:1 G:2 C:2 F:6 C:2 F:2','F:8 C:2 F:2','F:4 D:4 G:2 C:2 F:4'],'Lmaryam Yoldat Aloho (لمريم)':['C:5','C:2 F:6 G:2 C:2','F:8 G:4','C:6 F:2 G:2 C:2'],"Bo'ooto dMor Yaqoob (كسر الخبز)":['-:1 D:4 G:4 D:2','D:2 F:4 D:4 G:4 D:2','D:2 A:2 D:3'],'عساكرُ السما':['-:1 D:4 A:4 D:3','-:1 D:4 G:4 A:4 D:4','D:4 A:4 D:3','D:4 A:4 D:4'],'Qabel Moran (تذكار الموتى)':['D:8 A:2','A:4 D:2 A:2 D:2','G:4 D:4 A:2','A:4 D:2 A:2 D:4']};
+const LK={C:29,D:28,E:27,F:26,G:25,A:24,B:23},LEFT={
+'أبانا الذي':['C:6 G:4 C:2','C:6 G:4 C:2','C:6 G:4 C:2','C:6 G:4 C:2','C:6 G:4 C:2','C:6 G:4 C:2'],
+'ليلة الميلاد هيا':['C:4 C:4','F:2 C:2 G:2 C:2','C:4 C:3 G:1','G:2 D:2 G:4','G:4 C:3 F:1','F:2 C:2 G:2 C:2'],
+'Qadishat Aloho':['D:6 G:2','D:6 A:2','D:4 G:2 A:4 D:4','E:4 A:2 D:2'],
+'Lbaitokh Aloho':['G:4 F:4','G:4 F:4','G:9','D:6 A:2 D:4','G:6 D:4','D:12 A:2 D:4'],
+'Bnuhrokh (Light)':['E:6','A:8 E:6','A:4 E:4','A:4 D:4 E:4'],
+'Abo Dqushto':['F:6 F:6 F:3 D:3 C:6 G:2','G:3 F:9 F:3 D:3 C:8'],
+'وا حبيبي':['D:8 G:2 A:2','D:6 A:2 D:4','D:6 G:2 D:2 G:2 D:4 D:4 A:4'],
+'أرسل الله':['D:5 A:3 D:2','D:5 A:1 D:4','D:2 A:3 D:4 A:3','D:12 D:2 A:3 D:4 A:3 D:4'],
+'صلاتكِ معنا':['D:6 A:3 D:4','D:5 A:3 D:4','D:4 G:4 A:4 D:4','D:4 A:4 D:4'],
+'قامت مريم':['D:5 G:3 D:3 A:1','A:4 D:4 A:4 D:4','D:4 D:4 D:4 A:2 D:2 A:4','A:4 D:8 A:2 D:2 A:4','D:4 D:3 A:5 D:4','D:7 A:3 D:3 A:3 D:4'],
+'وإن كان جسمُكِ':['E:3 A:4 D:2','E:3 A:4 E:3','A:6 D:2','E:3 A:1 D:3 E:5','E:2 A:4 D:2'],
+'أيا ربُّ رُحماك':['E:8.5 B:4 E:4','B:4 E:6 B:2 E:3','E:8.5 E:5 A:2 E:4','-:.5 A:4 E:4 A:2 B:2 E:4'],
+'Silent Night':['C:6 C:6','G:6 C:6','F:6 C:6','G:6 C:6','C:3 G:3 C:5'],
+'Twinkle Twinkle':['C:4 F:2 C:2','F:2 C:2 G:2 C:2','C:2 F:2 C:2 G:2'],
+'Ode to Joy':['C:4 G:4 C:4 G:4','C:4 G:4 C:4 G:2 C:2','G:4 G:4 G:4 C:2 G:2'],
+'Mary Had a Little Lamb':['C:4 C:4','G:4 C:4','C:4 C:4','G:4 C:4'],
+'Frère Jacques':['C:4','C:4','C:4','C:1 G:1 C:2'],
+'London Bridge':['C:4 C:4','G:4 C:4','G:4 C:4'],
+'Jingle Bells':['C:4 C:4 C:4 C:4','F:5 C:3 D:4 G:4','F:5 C:3 G:4 C:4'],
+'Joy to the World':['C:4 C:3 F:1 C:2 G:2 C:3','-:1 F:4 G:4 C:3','C:4 C:4','C:4 C:4','-:1 G:7','-:1 C:3 F:1 C:3 F:1 C:2 G:2 C:3'],
+'O Come All Ye Faithful':['-:1 C:4 G:4 C:3 F:1 C:2 G:2','C:4 G:6 D:2 G:4','C:4 F:2 C:2 G:1 C:2 G:4','C:4 C:4','C:4 C:3 G:1','C:5 G:2 C:1 F:1 C:2 G:2 C:3'],
+'Amazing Grace':['-:1 C:6 F:3 C:2','-:1 C:5 G:6','-:1 C:6 F:3 C:2','-:1 C:5 G:1 C:5'],
+'Happy Birthday':['-:1 C:3 G:2','-:1 G:3 C:2','-:1 C:3 F:3','-:1 C:2 G:1 C:2']};
+S.forEach(g=>{const R=LEFT[g.n]||LEFT_MASS[g.n];if(!R)return;const all=R.join(' ').match(/[A-G](?=:)/g).map(l=>LK[l]);let lo=Math.max(...all);lo=lo===27&&!all.includes(23)?27:lo;g.pos=[lo,lo-4];
+  const rows=R.map((x,l)=>{const E=x.split(' ').map(q=>{const [a,b]=q.split(':');return{k:LK[a],b:+b,f:a==='-'?0:LK[a]-lo+5}}),right=g.steps[l][1],both=[],left=[];let t=0,j=0,at=0,cur=null;
+    for(const n of right){let go=null;if(E[j]&&Math.abs(at-t)<.01){cur=E[j].f?[midi(E[j].k),E[j].f]:null;go=cur;at+=E[j].b;j++}both.push({...n,lk:go,lh:cur});t+=n.b}
+    if(j<E.length||Math.abs(at-t)>.01)throw Error('Left hand does not fit '+g.n+' line '+(l+1));
+    E.filter(q=>q.f).forEach((q,i)=>left.push({n:nm(q.k),cue:cnt(q.b),line:i?0:l+1,b:q.b,keys:[[midi(q.k),q.f]],t:'White key '+q.k+' from the right'}));return[left,both]});
+  const ord=g.ord||rows.map((_,i)=>i),mk=z=>g.steps.map((t,i)=>[t[0],i<rows.length?rows[i][z]:ord.flatMap(l=>rows[l][z]).map((n,k)=>z?{...n,...pickLy(t[1][k])}:n)]);g.alt=[null,mk(0),mk(1)]});
+function pickLy(n){const o={};for(const k of['ly','at','own','cue','line'])if(k in n)o[k]=n[k];return o}
+const LEVELS=[[11,ABA,EASY,GOD,8,7,9,26],[QAL+6,QAL+1,LAY,4,10,5,2,12,18,20,22,21,QAL+4],[QAL,QAL+3,QAL+5,QAL+2,SHA,1,3,14,13,15,17,24,23,25],[16,6,0,GOD+1]],lev=i=>LEVELS.findIndex(a=>a.includes(i))+1; // easiest first
 // Today's practice: four small tasks picked once a day from what is already learned and what comes next.
 const TASK=['Warm-up','Review','New line','Fun'],NEED=[3,3,4,1],MIN=[2,3,4,1];let td=-1;
 const date=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -212,28 +259,30 @@ function plan(){
   nu=nu||[11,0];const rev=lines.filter(x=>x.join()!==nu.join());
   pr.day={d,t:[[WARM,2],rev.length?pick(rev):[11,0],nu,whole.length?pick(whole):lines.length?pick(lines):[11,0]],n:[0,0,0,0]};return pr.day}
 const left=()=>plan().n.findIndex((x,i)=>x<NEED[i]);
-function goTask(i){td=i;[st.s,st.p]=plan().t[i];st.i=0;const c=CATS.findIndex(q=>q[1].includes(st.s));if(c>=0&&!CATS[st.c]?.[1].includes(st.s))st.c=c}
+function goTask(i){td=i;st.h=0;[st.s,st.p]=plan().t[i];st.i=0;const c=CATS.findIndex(q=>q[1].includes(st.s));if(c>=0&&!CATS[st.c]?.[1].includes(st.s))st.c=c}
 function today(){
   const D=plan(),ok=D.n.filter((x,i)=>x>=NEED[i]).length,k=streak(),B=$('dayb');
   B.innerHTML=`<span>Today's practice</span><small>${ok===4?'Done':ok+' of 4'}${k?', '+k+(k>1?' days in a row':' day'):''}</small>`;
   $('day').innerHTML='<p>About 10 minutes. The page picks the songs for you.</p>'+D.t.map(([a,b],i)=>`<button data-t="${i}" class="${D.n[i]>=NEED[i]?'ok':''}"><b>${D.n[i]>=NEED[i]?'✓':i+1}</b><span>${TASK[i]}<small>${a===WARM?'5 fingers, up and down':S[a].n+', '+S[a].steps[b][0]}</small></span><small>${Math.min(D.n[i],NEED[i])} of ${NEED[i]} times</small></button>`).join('')+(ok<4?`<button id="go">${ok||D.n.some(x=>x)?'Continue':'Start'}</button>`:'<p>All done for today. See you tomorrow!</p>')}
 // Counts one finished try. Returns a line of text when it belongs to today's practice.
 function count(){
+  if(hm())return'';
   const D=plan(),same=i=>D.t[i].join()===[st.s,st.p].join(),i=td>=0&&same(td)?td:D.t.findIndex((x,j)=>same(j)&&D.n[j]<NEED[j]);
   if(i<0||D.n[i]>=NEED[i])return'';D.n[i]++;const d=date();pr.days=pr.days||[];if(!pr.days.includes(d))pr.days.push(d);
   if(D.n[i]<NEED[i])return TASK[i]+': '+D.n[i]+' of '+NEED[i]+' times.';
   const nx=left();if(nx<0){td=-1;return"Today's practice is done! "+(streak()>1?streak()+' days in a row.':'Come back tomorrow.')}
   if(td>=0){goTask(nx);return TASK[i]+' done! Next: '+TASK[nx]+', '+(st.s===WARM?'5 fingers':S[st.s].n+', '+S[st.s].steps[st.p][0])+'.'}return TASK[i]+' done!'}
-const CATS=[['Church',[ABA,LAY,7,8,9,26,20,21,24,23,25,22,EASY,0,18,15]],['Christmas',[LAY,2,13,3,22,14,15,16,EASY,0]],['Easy',[11,10,4,1,12]],['Classics',[GOD,5,SHA,17,18,GOD+1,6]]]; // S indexes, easiest first; saved stars use them too
+const CATS=[['Mass',[ABA,7,8,9,26,QAL,QAL+1,QAL+3,QAL+2,QAL+4,QAL+6,QAL+5,20,23]],['Hymns',[LAY,21,24,25,22,EASY,0,18,15]],['Christmas',[LAY,2,13,3,22,14,15,16,EASY,0]],['Easy',[11,10,4,1,12]],['Classics',[GOD,5,SHA,17,18,GOD+1,6]]]; // S indexes, easiest first; saved stars use them too
 const SP=[['Slow',50],['Medium',75],['Normal',100]];
-let st={s:11,p:0,i:0,v:0},timer=0,ac,mic=null;
+let st={s:11,p:0,i:0,v:0,h:0},timer=0,ac,mic=null;
 try{Object.assign(st,JSON.parse(localStorage.getItem('piano')||'{}'))}catch(e){}
 const fix=()=>{if(td>=0){const q=pr.day&&pr.day.t[td];if(!q||q[0]!==st.s||q[1]!==st.p)td=-1}if(!S[st.s]||st.s===TUNE&&!cal)st.s=11;if(!S[st.s].steps[st.p])st.p=0;while(!isOpen(st.p)){st.p--;st.i=0}if(!S[st.s].steps[st.p][1][st.i])st.i=0;if(!SP[st.v])st.v=0};
-const list=()=>S[st.s].steps[st.p][1];
+const hm=()=>S[st.s].alt?[0,1,2].includes(st.h)?st.h:0:0,HK=()=>['','l','b'][hm()];
+const list=()=>hm()?S[st.s].alt[hm()][st.p][1]:S[st.s].steps[st.p][1];
 // Progress: r counts resets, so an older saved copy can never bring back points that were reset.
 let pr={r:0,pts:0,all:false,stars:{}},save=null;
 try{Object.assign(pr,JSON.parse(localStorage.getItem('piano-progress')||'{}'))}catch(e){}
-const stars=p=>pr.stars[st.s+'-'+p]||0,isOpen=p=>p===0||pr.all||S[st.s].n==='Warm-up'||stars(p-1)>=3;
+const stars=p=>pr.stars[st.s+'-'+p+HK()]||0,isOpen=p=>p===0||pr.all||S[st.s].n==='Warm-up'||had3(st.s,p-1)>=3||had3(st.s,p)>=3||stars(p-1)>=3;
 const keep=()=>{try{localStorage.setItem('piano-progress',JSON.stringify(pr))}catch(e){}if(save)save()};
 const merge=d=>{if(!d||(d.r||0)<pr.r)return;if(d.r>pr.r)pr={r:d.r,pts:0,all:false,stars:{},words:pr.words||'',mine:pr.mine||{},day:pr.day,days:pr.days};
   pr.pts=Math.max(pr.pts,+d.pts||0);pr.all=pr.all||!!d.all;pr.days=[...new Set([...(pr.days||[]),...(d.days||[])])].sort().slice(-400);if(d.day&&(!pr.day||d.day.d>pr.day.d))pr.day=JSON.parse(JSON.stringify(d.day));else if(d.day&&d.day.d===pr.day.d&&d.day.t.join()===pr.day.t.join())pr.day.n=pr.day.n.map((x,i)=>Math.max(x,+d.day.n[i]||0));if(typeof d.words==='string'&&!pr.words){pr.words=d.words;delete $('own').dataset.s}for(const k in d.mine||{})if(!(pr.mine||{})[k]){(pr.mine=pr.mine||{})[k]=String(d.mine[k]);delete $('own').dataset.s}for(const k in d.stars||{})pr.stars[k]=Math.max(pr.stars[k]||0,+d.stars[k]||0)};
@@ -248,7 +297,7 @@ function tone(n,d){
   [[1,.2],[2,.07],[3,.025]].forEach(([h,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.008);g.gain.exponentialRampToValueAtTime(.0004,t+d/h**.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)})}catch(e){}
 }
-const sound=()=>{const x=list()[st.i];x.keys.forEach(k=>tone(k[0],Math.max(.7,Math.min(2.4,x.b*beat()/1000))))};
+const sound=()=>{const x=list()[st.i];x.keys.forEach(k=>tone(k[0],Math.max(.7,Math.min(2.4,x.b*beat()/1000))));if(x.lk)tone(x.lk[0],2.6)};
 const btn=(el,a,cur,fn)=>{el.innerHTML=a.map((x,i)=>`<button aria-pressed="${i===cur}">${x}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>fn(i))};
 // A note of 2 counts or more stays on screen after it is pressed, and its yellow drains away while it should be held.
 let hold=null;
@@ -282,7 +331,7 @@ const GL={clef:'M376 415C374 427 376 428 382 434C398 449 419 470 438 491C522 583
 let staffKey='',staffX=[],staffW=0;
 const SPC=9,LET='CDEFGAB';
 function staff(){
-  const s=S[st.s],A=list(),K=st.s+'-'+st.p,box=$('staff');
+  const s=S[st.s],A=list(),K=st.s+'-'+st.p+HK(),box=$('staff');
   if(K!==staffKey){staffKey=K;
     const all=s.steps.flatMap(t=>t[1].flatMap(n=>n.keys.map(k=>k[0]))),sh=SHIFT(all),pos=m=>{const n=NM[(m+sh)%12];return[(Math.floor((m+sh)/12)-1)*7+LET.indexOf(n[0])-30,n[1]==='♯'?'s':n[1]?'f':'']};
     const P=A.flatMap(n=>n.keys.map(k=>pos(k[0])[0])),hi=Math.max(8,...P),lo=Math.min(0,...P),top=Math.max(1.6,(hi-8)/2+1),H=(4+top+Math.max(1.8,-lo/2+1))*SPC,base=(4+top)*SPC,y=p=>base-p*SPC/2,g=(k,x,yy)=>`<path d="${GL[k]}" transform="translate(${x.toFixed(1)} ${yy.toFixed(1)}) scale(${SPC/250} ${-SPC/250})"/>`;
@@ -302,21 +351,25 @@ function staff(){
   [...N.querySelectorAll('.n')].forEach((e,i)=>e.setAttribute('class','n'+(i<st.i?' past':i===st.i?' now1':'')))}
 function paint(){
   fix();const s=S[st.s],x=list()[st.i],on=new Map(x.keys),y=list()[st.i+1],nxt=x.keys.length===1&&y&&!on.has(y.keys[0][0])?y.keys[0][0]:0;
-  if(!CATS[st.c])st.c=Math.max(0,CATS.findIndex(q=>q[1].includes(st.s)));const O=CATS[st.c][1];
+  if(!CATS[st.c]||!CATS[st.c][1].includes(st.s)&&CATS.some(q=>q[1].includes(st.s)))st.c=Math.max(0,CATS.findIndex(q=>q[1].includes(st.s)));const O=CATS[st.c][1];
   btn($('cats'),CATS.map(q=>q[0]),st.c,i=>{stop();st.c=i;if(!CATS[i][1].includes(st.s)){st.s=CATS[i][1][0];st.p=st.i=0}$('songs').scrollLeft=0;draw()});
   btn($('songs'),O.map(i=>S[i].n+'<small>Level '+lev(i)+'</small>'),O.indexOf(st.s),i=>{stop();st.s=O[i];st.p=st.i=0;draw()});
   btn($('steps'),s.steps.map((a,i)=>a[0]+'<small>'+(isOpen(i)?'★'.repeat(stars(i))+'☆'.repeat(3-stars(i)):'Locked')+'</small>'),st.p,i=>{
     if(!isOpen(i)){tell('Locked. Get 3 stars on '+s.steps[i-1][0]+' first.');$('heard').scrollIntoView({block:'nearest'});return}stop();st.p=i;st.i=0;draw()});
   btn($('speeds'),SP.map(a=>a[0]),st.v,i=>{st.v=i;draw()});
-  $('name').textContent=x.n;$('say').innerHTML=`<b>${x.t}</b><span class="fg">${x.keys.length>1?'Fingers: pinky, middle, thumb':'Finger: '+['','thumb','pointer','middle','ring','pinky'][x.keys[0][1]]}</span><span>${x.cue}</span>`;$('end').textContent=s.end;
+  $('name').textContent=x.n;$('say').innerHTML=`<b>${x.t}</b><span class="fg">${x.keys.length>1?'Fingers: pinky, middle, thumb':'Finger: '+['','thumb','pointer','middle','ring','pinky'][x.keys[0][1]]}</span><span>${x.cue}</span>`;$('end').textContent=hm()===1?'Count the white keys from the right end':s.end;
   [...$('steps').children].forEach((b,i)=>b.setAttribute('aria-disabled',!isOpen(i)));$('pts').textContent=pr.pts+' points';$('open').hidden=pr.all;
   const h=stars(st.p);$('goal').textContent=h>=3?'3 stars done. Play it again for more points.':'Next star ('+SPD[h]+'): play it in '+goalAt(h+1).toFixed(1)+' seconds or less.';
   $('bar').firstChild.textContent=s.n+', '+s.steps[st.p][0]+(td>=0&&pr.day?' ('+(Math.min(pr.day.n[td]+1,NEED[td]))+' of '+NEED[td]+')':'');today();
-  const N=s.lo-s.hi+1;let w='',k='';
-  for(let n=s.lo;n>=s.hi;n--){const v=midi(n),i=s.lo-n,l=L[(n-1)%7],F=on.get(v);
+  const [LO,HI]=hm()===1?s.pos:[s.lo,s.hi],N=LO-HI+1;let w='',k='';
+  for(let n=LO;n>=HI;n--){const v=midi(n),i=LO-n,l=L[(n-1)%7],F=on.get(v);
     w+=`<button class="w${F?' on'+(hold?' dr':''):v===nxt?' nx':''}" data-m="${v}" aria-label="${l}, key ${n}">${F?`<span class="f">${F}</span>`:''}${l}<small>${n}</small></button>`;
-    if('CDFGA'.includes(l)&&n>s.hi){const G=on.get(v+1);k+=`<button class="k${G?' on'+(hold?' dr':''):v+1===nxt?' nx':''}" data-m="${v+1}" aria-label="${l} sharp" style="width:${62/N}%;left:${(i+1)*100/N-31/N}%">${G?`<span class="f">${G}</span>`:''}</button>`}}
+    if('CDFGA'.includes(l)&&n>HI){const G=on.get(v+1);k+=`<button class="k${G?' on'+(hold?' dr':''):v+1===nxt?' nx':''}" data-m="${v+1}" aria-label="${l} sharp" style="width:${62/N}%;left:${(i+1)*100/N-31/N}%">${G?`<span class="f">${G}</span>`:''}</button>`}}
   $('kb').innerHTML=w+k;
+  $('hbox').hidden=!s.alt;if(s.alt)btn($('hands'),['Right','Left','Both'],hm(),i=>{stop();td=-1;st.h=i;st.i=0;draw();tell(['','Left hand only: slow, low notes. Hold each one for its counts.','Both hands: blue is your left hand, yellow is your right. When both light up, press them together. Tune your keyboard first, it helps me hear both.'][i])});
+  $('staff').hidden=hm()===1;const K2=$('kbl');K2.hidden=hm()!==2;
+  if(hm()===2){let h='<b>Left<br>hand</b>';for(let n=s.pos[0];n>=s.pos[1];n--){const v=midi(n),on=x.lk&&x.lk[0]===v,hd=!on&&x.lh&&x.lh[0]===v;h+=`<button class="w${on?' on':hd?' hd':''}" data-m="${v}" aria-label="Left hand ${L[(n-1)%7]}, key ${n}">${on?`<span class="f">${x.lk[1]}</span>`:''}${L[(n-1)%7]}<small>${n}</small></button>`}K2.innerHTML=h;
+    if(x.lk||x.lh){const e=document.createElement('span');e.className='lf';e.textContent=x.lk?'Left hand with it: '+NM[x.lk[0]%12]+', '+['','thumb','pointer','middle','ring','pinky'][x.lk[1]]:'Left hand: keep holding '+NM[x.lh[0]%12];$('say').insertBefore(e,$('say').lastChild)}}
   $('seq').innerHTML=list().map((a,i)=>(a.line?`<i>Line ${a.line}</i>`:'')+`<button data-i="${i}" aria-current="${i===st.i}">${a.n}</button>`).join('');
   const A=list(),same=(a,b)=>a&&b&&a.keys.map(k=>k[0]).join()===b.keys.map(k=>k[0]).join();
   let a0=st.i,a1=st.i;while(same(A[a0-1],x))a0--;while(same(A[a1+1],x))a1++;const tot=a1-a0+1,no=st.i-a0+(hold&&!timer?1:0);
@@ -332,7 +385,7 @@ const move=d=>{stop();if(d>0){if(st.i===list().length-1&&td>=0){st.i=0;const m=c
 $('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('play').onclick=()=>{endMic();if(timer){stop();draw()}else{st.i=0;run();draw();sound()}};
 $('seq').onclick=e=>{const b=e.target.closest('button');if(b){stop();st.i=+b.dataset.i;draw();sound()}};
-$('kb').onclick=e=>{const b=e.target.closest('button');if(b)tone(+b.dataset.m,1.2)};
+$('kbl').onclick=$('kb').onclick=e=>{const b=e.target.closest('button');if(b)tone(+b.dataset.m,1.2)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mic)endMic('Listening stopped because you left the page. Tap Listen to me to go on.');if(timer){stop();draw()}}});
 
 // Listening: one note is found by its pitch, a chord by checking that each of its notes is in the sound.
@@ -364,6 +417,27 @@ function classes(f,hz,tu=0,sh=0){
   const at=n=>{const c=440*2**((n-69+tu)/12)/hz;let v=-200;for(let i=Math.round(c)-1;i<=Math.round(c)+1;i++)v=Math.max(v,f[i]);return v};
   const v=[];for(let n=47;n<=80;n++)v[n]=at(n);const top=Math.max(...v.slice(48,80)),out=new Set();out.loud=new Set();
   for(let n=48;n<80;n++)if(v[n]>top-20&&v[n]>v[n-1]+4&&v[n]>v[n+1]+4){const q=((n-sh)%12+12)%12;out.add(q);if(v[n]>top-13)out.loud.add(q)}return out}
+// Both hands: the left note keeps ringing under the tune, so look only at what has just been added to the sound, in the high part for the right hand and among this song's few low notes for the left.
+function duet(o,x,now,e){
+  const t=o.t,L=t.length,sr=o.ctx.sampleRate,oc=oct.length>3?[...oct].sort((a,b)=>a-b)[oct.length>>1]:0,d=own?own.d+12*(own.o||0):myTune()+12*oc,amp=(o,h,n)=>{const w=2*Math.PI*440*2**((n+d-69)/12)/sr;if(w>3)return 0;const c=2*Math.cos(w);let a=0,b=0;for(let i=0;i<h.length;i++){const z=c*a-b+t[o+i]*h[i];b=a;a=z}return Math.sqrt(Math.max(0,a*a+b*b-c*a*b))};
+  if(o.dk!==st.s+'-'+st.p+'-'+st.i){o.dk=st.s+'-'+st.p+'-'+st.i;o.sl=o.sr=0;o.h1=o.h2=o.hw=0;o.am=null;o.bm=null}
+  const r=x.keys[0][0],prev=list()[st.i-1],since=now-o.at,A=[],D=[];let top=0;
+  for(let n=62;n<=108;n++){A[n]=amp(L-NW,H1,n);D[n]=Math.max(0,A[n]-amp(L-NW-PV,H2,n));top=Math.max(top,A[n])}
+  if(!o.sr){let best=0,v=0;const l=x.lk&&x.lk[0],har=l?[12,19,24,28,31,34,36].map(q=>l+q):[];
+    for(let n=62;n<=98;n++){const z=D[n]+.6*(D[n+12]||0)+.4*(D[n+19]||0);if(z>v&&(n===r||!har.includes(n))){v=z;best=n}}
+    let hit=false;if(since<170){}
+    else if(prev&&prev.keys[0][0]===r&&st.i>0){if(o.am===null||A[r]<o.am)o.am=A[r];hit=A[r]>o.am*1.35&&D[r]>.12*A[r]&&A[r]>.2*top}
+    else hit=best%12===r%12&&v>.28*top&&D[r]>.25*A[r];
+    if(hit&&l&&har.includes(r)&&A[r]<.4*amp(L-NW,H1,l))hit=false;
+    if(hit&&amp(L-NW,H1,r+.5)>.93*A[r]||hit&&amp(L-NW,H1,r-.5)>.93*A[r])hit=false;if(hit&&o.lv&&e<o.lv*.2)hit=false;if(hit){let u=0,k=0;for(let n=62;n<=108;n++)if((n-r)%12&&(n-r)%12!==7&&(n-r)%12!==-5&&(!x.lh||![0,3,4,7,10].includes((n-x.lh[0])%12))){u=Math.max(u,D[n]);k++}if(u>.55*D[r])hit=false}
+    o.h1=hit?(o.h1||0)+1:0;if(o.h1>=3)o.sr=now;
+    o.hw=!hit&&!l&&since>500&&best&&best%12!==r%12&&v>.5*top&&best===o.wb?(o.hw||0)+1:0;o.wb=best}
+  if(x.lk&&!o.sl){const l=x.lk[0],W=[1,.7,.3],C=[...new Set(list().filter(q=>q.lk).map(q=>q.lk[0]))];let best=0,v=0,lev=0;
+    for(const n of C){let u=0,a=0;W.forEach((g,j)=>{const m=n+[0,12,19][j],p=amp(L-PV,H2,m);a+=g*p;u+=g*Math.max(0,p-amp(L-2*PV,H2,m))});if(u>v){v=u;best=n;lev=a}}
+    o.h2=since>90&&best===l&&v>.25*lev&&lev>.0012?(o.h2||0)+1:0;if(o.h2>=2)o.sl=now}
+  if(o.sr&&now-o.sr>2500)o.sr=0;if(o.sl&&now-o.sl>2500)o.sl=0;
+  if(x.lk&&o.sr&&!o.sl&&now-o.sr>700&&now-o.said>900){o.said=now;tell('Good '+x.n+'. Together with it, press '+NM[x.lk[0]%12]+' with your left hand.')}
+  return{ok:!!o.sr&&(!x.lk||!!o.sl),got:o.hw>=5?NM[o.wb%12]:''}}
 function hear(){
   const o=mic,x=list()[st.i],want=x.keys.map(k=>k[0]%12);
   o.an.getFloatTimeDomainData(o.t);
@@ -386,7 +460,9 @@ function hear(){
   // A piano key is in tune, holds one steady pitch, and stays in the range and loudness heard so far. A voice slides about.
   // So a note that fits all this counts at once, and any other has to hold still for much longer.
   let p=-1,need=4;const fam=want.length===1;
-  if(fam){
+  const two=hm()===2;
+  if(two){const z=duet(o,x,now,e);ok=z.ok;got=z.got;need=ok?0:1e9;if(ok)o.fresh=true;$('lvl').firstElementChild.textContent='Both hands'}
+  else if(fam){
     p=pitch(b.subarray(2560),o.ctx.sampleRate);const tu=own?own.d:myTune(),sh=Math.round(tu),raw=p;if(p>=0)p-=tu;const off=p<0?0:p-Math.round(p);if(Math.abs(off)>.46)p=-1;
     const still=p>=0&&Math.abs(p-o.pp)<.1;o.still=still?o.still+1:0;o.pp=p;
     let m=Math.round(p);const at=m=>Math.round((m-x.keys[0][0])/12),known=m=>(own?at(m)===(own.o||0):oct.length>3&&oct.filter(v=>v===at(m)).length>=oct.length*.6)&&e>o.lv*.2;
@@ -400,10 +476,10 @@ function hear(){
   else{o.an.getFloatFrequencyData(o.f);let c;const fine=new Set(want.flatMap(w=>[w,(w+7)%12,(w+4)%12]));const sh=own?Math.round(own.d):0;for(const u of own?[own.d-sh]:tun.length>2?[myTune()]:[0,.3,-.3]){const k=classes(o.f,o.ctx.sampleRate/o.an.fftSize,u,sh);c=c||k;if(want.every(w=>k.has(w))&&[...k.loud].every(l=>fine.has(l))){ok=true;c=k;break}}ok=!!ok;got=[...c].sort((a,b)=>a-b).map(w=>NM[w]).join(' ')}
   // Repeated notes can blur into one: if the note after them is already sounding, count up to 2 missed ones.
   let nj=st.i+1;while(list()[nj]&&list()[nj].keys[0][0]%12===want[0])nj++;
-  const nx=list()[nj],jump=!ok&&want.length===1&&want.join()===o.last&&nx&&nj-st.i<=2&&got===NM[nx.keys[0][0]%12];
+  const nx=list()[nj],jump=!two&&!ok&&want.length===1&&want.join()===o.last&&nx&&nj-st.i<=2&&got===NM[nx.keys[0][0]%12];
   if(jump||(ok&&(o.fresh||(st.i>0&&want.join()!==o.last)))){
     if(++o.hits>=need){
-      if(fam&&!jump){if(o.off!=null&&!own){tun.push(o.off);if(tun.length>9)tun.shift();try{localStorage.setItem('piano-tune',JSON.stringify(tun))}catch(z){}}o.lp=o.m;o.km=o.wr=0;if(own){o.oc=[...(o.oc||[]),o.a].slice(-3);if(o.oc.length===3&&o.oc.every(v=>v===o.oc[0]))own.o=o.oc[0]}else oct.push(o.a);if(oct.length>10)oct.shift();try{localStorage.setItem('piano-oct',JSON.stringify(oct))}catch(z){}}o.lv=o.lv?o.lv*.8+e*.2:e;o.nh=o.yh=0;
+      if(fam&&!jump&&!two){if(o.off!=null&&!own){tun.push(o.off);if(tun.length>9)tun.shift();try{localStorage.setItem('piano-tune',JSON.stringify(tun))}catch(z){}}o.lp=o.m;o.km=o.wr=0;if(own){o.oc=[...(o.oc||[]),o.a].slice(-3);if(o.oc.length===3&&o.oc.every(v=>v===o.oc[0]))own.o=o.oc[0]}else oct.push(o.a);if(oct.length>10)oct.shift();try{localStorage.setItem('piano-oct',JSON.stringify(oct))}catch(z){}}o.lv=o.lv?o.lv*.8+e*.2:e;o.nh=o.yh=0;
       if(st.i===0)o.t0=now;if(jump)st.i=nj;
       o.gap=Math.max(80,Math.min(600,list()[st.i].b*300)); // no second press sooner than half the note's real length
       o.last=list()[st.i].keys.map(k=>k[0]%12).join();o.hits=0;o.low=q;o.at=now;o.fresh=false;
@@ -418,16 +494,16 @@ let oct=[];try{const v=JSON.parse(localStorage.getItem('piano-oct')||'[]');if(Ar
 let rt=0;
 function finish(sec){
   if(!sec){st.i=0;draw();tell('Finished. To earn points, start from the first note.');return}
-  const k=st.s+'-'+st.p,had=stars(st.p),name=S[st.s].steps[st.p][0],lim=goalAt(Math.min(3,had+1));let q=0;while(q<3&&sec<=goalAt(q+1))q++;
+  const k=st.s+'-'+st.p+HK(),had=stars(st.p),name=S[st.s].steps[st.p][0],lim=goalAt(Math.min(3,had+1));let q=0;while(q<3&&sec<=goalAt(q+1))q++;
   const now=Math.max(had,q),won=now===3&&had<3,inDay=td>=0;pr.pts+=10+10*q+(won?50:0);pr.stars[k]=now;
   let t='+'+(10+10*q+(won?50:0))+' points. ',more=count();
   if(inDay)st.i=0;
-  else if(won){const e=step(true);t+=e===1?S[st.s].steps[st.p][0]+' is open!':'You finished '+S[st.s].n+'!'}else st.i=0;
+  else if(won){const e=step(true);t+=e===1?(isOpen(st.p)?S[st.s].steps[st.p][0]+' is open!':'Next, get 3 stars on this line with your right hand.'):'You finished '+S[st.s].n+['',' with your left hand',' with both hands'][hm()]+'!'}else st.i=0;
   if(now<3)t+='Your time: '+sec.toFixed(1)+' s. '+(q>had?SPD[q-1]+' star! ':'')+'Next star: '+goalNext(k,now).toFixed(1)+' s or less.';
   if(more)t+=' '+more;
   keep();draw();tell(t+' Play '+list()[0].n+'.');
   const R=$('res');R.querySelector('b').textContent='★'.repeat(now)+'☆'.repeat(3-now);R.querySelector('span').textContent=t;R.hidden=false;clearTimeout(rt);rt=setTimeout(()=>{R.hidden=true},5000)}
-const goalNext=(k,h)=>{const [a,b]=k.split('-').map(Number);return S[a].steps[b][1].slice(0,-1).reduce((z,x)=>z+x.b*.6,0)*[2,4/3,1][h]*1.45+.6};
+const goalNext=(k,h)=>{if(hm())return goalAt(h+1);const [a,b]=k.split('-').map(Number);return S[a].steps[b][1].slice(0,-1).reduce((z,x)=>z+x.b*.6,0)*[2,4/3,1][h]*1.45+.6};
 $('dayb').onclick=()=>{const d=$('day');d.hidden=!d.hidden;$('dayb').setAttribute('aria-expanded',!d.hidden)};
 $('day').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();goTask(b.id==='go'?left():+b.dataset.t);$('day').hidden=true;$('dayb').setAttribute('aria-expanded',false);keep();draw();tell(TASK[td]+': play it '+NEED[td]+(NEED[td]>1?' times':' time')+'. Tap Listen to me to start.');$('listen').scrollIntoView({block:'center'})};
 $('cal').onclick=async()=>{if(!mic)await $('listen').onclick();if(!mic)return;stop();cal={r:[],bad:0,lv:0,back:{s:st.s,p:st.p,i:0}};st.s=TUNE;st.p=st.i=0;Object.assign(mic,{still:0,pp:-1});draw();tell('Turn off rhythm and Sustain. Press C, white key 8 from the right. Then follow the yellow keys, one at a time.')};
@@ -490,17 +566,18 @@ const SITE='https://rolandjyounes-creator.github.io/piano-practice/',songsAll=()
 const got3=i=>S[i].steps.filter((t,p)=>(pr.stars[i+'-'+p]||0)>=3).length,begun=i=>S[i].steps.some((t,p)=>pr.stars[i+'-'+p]>0);
 const groups=()=>{const a=songsAll(),f=a.filter(i=>got3(i)===S[i].steps.length),b=a.filter(i=>begun(i)&&!f.includes(i)).sort((x,y)=>got3(y)/S[y].steps.length-got3(x)/S[x].steps.length);return[['Finished',f],['Started',b],['Not started',a.filter(i=>!begun(i))]]};
 const starRow=i=>S[i].steps.map((t,p)=>Math.min(3,pr.stars[i+'-'+p]||0)).join('');
-const code=()=>Math.round(pr.pts)+'~'+S.map((g,i)=>begun(i)?i+'-'+starRow(i):'').filter(Boolean).join('.')+'~'+(pr.days||[]).slice(-60).map(d=>d.replace(/-/g,'')).join('.');
-function progText(){const [f,b,n]=groups().map(g=>g[1]);return 'Piano progress: '+Math.round(pr.pts)+' points\n\nFinished ('+f.length+'): '+(f.map(i=>S[i].n).join(', ')||'none yet')+'\n\nStarted ('+b.length+'):\n'+(b.map(i=>'- '+S[i].n+': '+S[i].steps.map((t,p)=>t[0]+' '+(pr.stars[i+'-'+p]||0)+'★').join(', ')).join('\n')||'none')+'\n\nNot started ('+n.length+'): '+(n.map(i=>S[i].n).join(', ')||'none')+'\n\nTo open this progress on another phone:\n'+SITE+'#p='+code()}
+const rowH=(i,h)=>S[i].steps.map((t,p)=>Math.min(3,pr.stars[i+'-'+p+h]||0)).join(''),hands=h=>songsAll().filter(i=>/[1-3]/.test(rowH(i,h)));
+const code=()=>Math.round(pr.pts)+'~'+S.map((g,i)=>[begun(i)?i+'-'+starRow(i):'',...['l','b'].map(h=>/[1-3]/.test(rowH(i,h))?i+h+'-'+rowH(i,h):'')]).flat().filter(Boolean).join('.')+'~'+(pr.days||[]).slice(-60).map(d=>d.replace(/-/g,'')).join('.');
+function progText(){const [f,b,n]=groups().map(g=>g[1]);return 'Piano progress: '+Math.round(pr.pts)+' points\n\nFinished ('+f.length+'): '+(f.map(i=>S[i].n).join(', ')||'none yet')+'\n\nStarted ('+b.length+'):\n'+(b.map(i=>'- '+S[i].n+': '+S[i].steps.map((t,p)=>t[0]+' '+(pr.stars[i+'-'+p]||0)+'★').join(', ')).join('\n')||'none')+[['l','Left hand'],['b','Both hands']].map(([h,t])=>hands(h).length?'\n\n'+t+':\n'+hands(h).map(i=>'- '+S[i].n+': '+S[i].steps.map((x,p)=>x[0]+' '+(pr.stars[i+'-'+p+h]||0)+'★').join(', ')).join('\n'):'').join('')+'\n\nNot started ('+n.length+'): '+(n.map(i=>S[i].n).join(', ')||'none')+'\n\nTo open this progress on another phone:\n'+SITE+'#p='+code()}
 function progShow(){
-  $('pgl').innerHTML=groups().map(([t,a])=>a.length?`<h3>${t} (${a.length})</h3>`+a.map(i=>{const d=got3(i),z=S[i].steps.length;return`<button data-s="${i}"><span dir="auto">${S[i].n}</span><small>${d===z?'★★★':d+' of '+z+' done'}</small><i style="--w:${(d/z*100).toFixed(0)}%"></i></button>`}).join(''):'').join('');
+  $('pgl').innerHTML=groups().map(([t,a])=>a.length?`<h3>${t} (${a.length})</h3>`+a.map(i=>{const d=got3(i),z=S[i].steps.length;return`<button data-s="${i}"><span dir="auto">${S[i].n}</span><small>${d===z?'★★★':d+' of '+z+' done'}${/[1-3]/.test(rowH(i,'b'))?', both hands '+[...rowH(i,'b')].filter(c=>c==='3').length+' of '+z:''}</small><i style="--w:${(d/z*100).toFixed(0)}%"></i></button>`}).join(''):'').join('');
   $('pgp').textContent=Math.round(pr.pts)+' points. A line is done when it has 3 stars.';$('pgc').textContent='Copy my progress';$('prog').showModal();$('prog').scrollTop=0}
 $('pgb').onclick=()=>{stop();draw();progShow()};
 $('pgx').onclick=()=>$('prog').close();
-$('pgl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;stop();const p=S[i].steps.findIndex((t,p)=>(pr.stars[i+'-'+p]||0)<3);st.s=i;st.p=Math.max(0,p);st.i=0;$('prog').close();draw();scrollTo(0,0)};
+$('pgl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;stop();const p=S[i].steps.findIndex((t,p)=>(pr.stars[i+'-'+p]||0)<3);st.s=i;st.h=0;st.p=Math.max(0,p);st.i=0;$('prog').close();draw();scrollTo(0,0)};
 $('pgc').onclick=async()=>{const t=progText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=$('pgt');a.value=t;a.hidden=false;a.focus();a.select();try{ok=document.execCommand('copy')}catch(z){}if(ok)a.hidden=true}$('pgc').textContent=ok?'Copied ✓ Now paste it in the chat':'Hold the text below, then Copy'};
-try{const h=decodeURIComponent(location.hash).match(/^#p=(\d+)~([\d.\-]*)~([\d.]*)$/);if(h){const z={r:pr.r,pts:Math.min(1e6,+h[1]),stars:{},days:h[3].split('.').filter(x=>/^\d{8}$/.test(x)).map(x=>x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6))};
-  for(const q of h[2].split('.')){const [i,r]=q.split('-');if(r&&S[i])[...r].forEach((c,p)=>{if(+c)z.stars[+i+'-'+p]=Math.min(3,+c)})}merge(z);keep();history.replaceState(null,'',location.pathname)}}catch(e){}
+try{const h=decodeURIComponent(location.hash).match(/^#p=(\d+)~([\d.\-lb]*)~([\d.]*)$/);if(h){const z={r:pr.r,pts:Math.min(1e6,+h[1]),stars:{},days:h[3].split('.').filter(x=>/^\d{8}$/.test(x)).map(x=>x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6))};
+  for(const q of h[2].split('.')){const [a,r]=q.split('-'),i=parseInt(a),h=/[lb]$/.test(a)?a.slice(-1):'';if(r&&S[i])[...r].forEach((c,p)=>{if(+c)z.stars[i+'-'+p+h]=Math.min(3,+c)})}merge(z);keep();history.replaceState(null,'',location.pathname)}}catch(e){}
 draw();
 }
 </script></body></html>
