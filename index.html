@@ -96,7 +96,7 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <li><b>Stars:</b> 1 star for Slow, 2 for Medium, 3 for Normal speed. 3 stars open the next line. Finishing slowly still gives 10 points. Only Listen to me gives stars.</li>
 <li>The key with a yellow outline is the next one.</li>
 <li><b>Long notes:</b> for a note of 2 counts or more, the yellow drains away after you press it. Hold the key until the yellow is gone. If you go on early, the page still follows you.</li>
-<li><b>Tune my keyboard:</b> do this once. Play the 8 white keys from C to C, and the page learns how your keyboard sounds. It then follows you better and ignores more voices. Tune again if you change the keyboard, its octave or its transpose.</li>
+<li><b>Tune my keyboard:</b> do this once. Play the 8 white keys from C to C, and the page learns how your keyboard sounds. It then follows you better and ignores more voices. Use the piano sound (000) and no rhythm while you tune. After that you can try other sounds and a soft rhythm. Tune again if you change the keyboard, its octave or its transpose.</li>
 <li><b>Talking:</b> the page ignores most voices, but singing a long steady note near the phone can still count. Stay close to the keyboard's speaker.</li>
 <li>Listening can't tell a low G from a high G, so check the yellow key yourself. Your sound stays on your phone and is not recorded.</li>
 <li>When you know a step, press <b>Play for me</b> on Slow and play along. It repeats until you press Stop.</li>
@@ -246,8 +246,10 @@ function calNote(o,b,e){
   const p=e>.0015?pitch(b.subarray(2560),o.ctx.sampleRate):-1,still=p>=0&&Math.abs(p-o.pp)<.1;o.still=still?o.still+1:0;o.pp=p;
   const c=cal.r,i=c.length,last=c[i-1];if(o.still<(i?6:10)||p<40||p>112)return;
   if(i&&Math.abs(p-last)<.6)return;
-  if(i&&Math.abs(p-last-(UP[i]-UP[i-1]))>.45){if(o.still===16){if(++cal.bad>3||Math.abs(p-c[0])<.5){cal.r=[p];cal.bad=0;st.i=1;draw();tell('Starting again. Good C. Now press D.')}else tell('That was another key. Lift your fingers, then press '+list()[i].n+' (white key '+(8-i)+' from the right).')}return}
-  c.push(p);cal.lv=Math.max(cal.lv,e);cal.bad=0;
+  // A stray sound or a wrong key does not spoil the tuning: it goes in a second list, which takes over only if it becomes the start of a new scale.
+  if(i&&Math.abs(p-last-(UP[i]-UP[i-1]))>.45){if(o.still!==16)return;let z=(cal.z||[]);if(z.length&&Math.abs(p-z.at(-1))<.6)return;z=[...z,p];while(z.length>1&&z.some((v,k)=>k&&Math.abs(v-z[k-1]-(UP[k]-UP[k-1]))>.45))z.shift();cal.z=z;
+    if(z.length>=3||z.length>=i&&i<3&&z.length>1){cal.r=z;cal.z=[];st.i=z.length;draw();tell('Good. Now '+'press '+list()[st.i].n+'.')}else tell('Not yet. '+'Press '+list()[i].n+' (white key '+(8-i)+' from the right), or start again from C.');return}
+  c.push(p);cal.lv=Math.max(cal.lv,e);cal.z=[];
   if(c.length<8){st.i=c.length;draw();tell('Good. Now press '+list()[st.i].n+'.');return}
   const d=c.map((v,j)=>v-UP[j]).sort((a,b)=>a-b),m=(d[3]+d[4])/2;own={d:m};try{localStorage.setItem('piano-cal',JSON.stringify(own))}catch(z){}
   const k=((Math.round(m)%12)+12)%12,t=m-Math.round(m),back=cal.back;cal=null;Object.assign(st,back);Object.assign(o,{lv:e,wait:true,peak:e,dip:e,at:performance.now(),last:'',hits:0,t0:0,fresh:false});draw();
@@ -374,11 +376,13 @@ function hear(){
   if(fam){
     p=pitch(b.subarray(2560),o.ctx.sampleRate);const tu=own?own.d:myTune(),sh=Math.round(tu),raw=p;if(p>=0)p-=tu;const off=p<0?0:p-Math.round(p);if(Math.abs(off)>.46)p=-1;
     const still=p>=0&&Math.abs(p-o.pp)<.1;o.still=still?o.still+1:0;o.pp=p;
-    let m=Math.round(p);const at=m=>Math.round((m-x.keys[0][0])/12),known=m=>(own?at(m)===0:oct.length>3&&oct.filter(v=>v===at(m)).length>=oct.length*.6)&&e>o.lv*.2;
+    let m=Math.round(p);const at=m=>Math.round((m-x.keys[0][0])/12),known=m=>(own?at(m)===(own.o||0):oct.length>3&&oct.filter(v=>v===at(m)).length>=oct.length*.6)&&e>o.lv*.2;
     ok=p>=0&&m%12===want[0];got=p>=0&&o.still>5&&known(m)?NM[m%12]:'';
-    o.yh=ok?(still?o.yh+1:1):0;let go=ok&&o.yh>=(known(m)&&Math.abs(off)<.25?2:own||oct.length>5?16:9);
+    o.yh=ok?(still?o.yh+1:1):0;let go=ok&&o.yh>=(known(m)&&Math.abs(off)<.25?2:own&&own.o==null&&Math.abs(off)<.2?8:own||oct.length>5?16:9);
     if(!go&&o.last&&want.join()!==o.last&&now-o.at<7000){let z=-1,hit=false;for(const u of own||tun.length>2?[tu-sh]:[0,.3,-.3]){z=newest(o.t,o.ctx.sampleRate,o.lp+sh,u);if(z>=0)z-=sh;hit=z>=0&&z%12===want[0];if(hit)break}o.nh=hit?o.nh+1:Math.max(0,o.nh-1);if(hit){ok=true;m=z;go=o.nh>=3}}
     o.rh=!go&&tu&&!own&&raw>=0&&Math.abs(raw-Math.round(raw))<.25&&Math.round(raw)%12===want[0]&&Math.abs(raw-o.rp)<.1?(o.rh||0)+1:0;o.rp=raw;const other=o.rh>=16;if(other){ok=go=true;m=Math.round(raw)}
+    const kd=own?own.d-12*Math.round(own.d/12):0;o.kh=own&&Math.abs(kd)>.45&&!go&&raw>=0&&Math.abs(raw-Math.round(raw))<.3&&Math.round(raw)%12===want[0]&&Math.abs(raw-o.rk)<.1?(o.kh||0)+1:0;o.rk=raw;
+    if(o.kh===16&&o.fresh){o.fresh=false;o.low=q;o.at=now;if((o.km=(o.km||0)+1)>=2){own=null;o.km=0;try{localStorage.removeItem('piano-cal')}catch(z){}draw();tell('The tuning did not fit your keyboard, so I removed it. Play '+x.n+' again.')}else tell('Press '+x.n+' once more.');return}
     need=go?0:1e9;o.m=m;o.a=at(m);o.off=other?raw-m:ok&&p>=0&&m===Math.round(p)?off+tu:null;$('lvl').firstElementChild.textContent=p>=0&&o.still>2?'Hearing '+NM[Math.round(p)%12]:'Microphone'}
   else{o.an.getFloatFrequencyData(o.f);let c;const fine=new Set(want.flatMap(w=>[w,(w+7)%12,(w+4)%12]));const sh=own?Math.round(own.d):0;for(const u of own?[own.d-sh]:tun.length>2?[myTune()]:[0,.3,-.3]){const k=classes(o.f,o.ctx.sampleRate/o.an.fftSize,u,sh);c=c||k;if(want.every(w=>k.has(w))&&[...k.loud].every(l=>fine.has(l))){ok=true;c=k;break}}ok=!!ok;got=[...c].sort((a,b)=>a-b).map(w=>NM[w]).join(' ')}
   // Repeated notes can blur into one: if the note after them is already sounding, count up to 2 missed ones.
@@ -386,14 +390,14 @@ function hear(){
   const nx=list()[nj],jump=!ok&&want.length===1&&want.join()===o.last&&nx&&nj-st.i<=2&&got===NM[nx.keys[0][0]%12];
   if(jump||(ok&&(o.fresh||(st.i>0&&want.join()!==o.last)))){
     if(++o.hits>=need){
-      if(fam&&!jump){if(o.off!=null&&!own){tun.push(o.off);if(tun.length>9)tun.shift();try{localStorage.setItem('piano-tune',JSON.stringify(tun))}catch(z){}}o.lp=o.m;if(!own)oct.push(o.a);if(oct.length>10)oct.shift();try{localStorage.setItem('piano-oct',JSON.stringify(oct))}catch(z){}}o.lv=o.lv?o.lv*.8+e*.2:e;o.nh=o.yh=0;
+      if(fam&&!jump){if(o.off!=null&&!own){tun.push(o.off);if(tun.length>9)tun.shift();try{localStorage.setItem('piano-tune',JSON.stringify(tun))}catch(z){}}o.lp=o.m;o.km=o.wr=0;if(own){o.oc=[...(o.oc||[]),o.a].slice(-3);if(o.oc.length===3&&o.oc.every(v=>v===o.oc[0]))own.o=o.oc[0]}else oct.push(o.a);if(oct.length>10)oct.shift();try{localStorage.setItem('piano-oct',JSON.stringify(oct))}catch(z){}}o.lv=o.lv?o.lv*.8+e*.2:e;o.nh=o.yh=0;
       if(st.i===0)o.t0=now;if(jump)st.i=nj;
       o.gap=Math.max(80,Math.min(600,list()[st.i].b*300)); // no second press sooner than half the note's real length
       o.last=list()[st.i].keys.map(k=>k[0]%12).join();o.hits=0;o.low=q;o.at=now;o.fresh=false;
       const n=list()[st.i],sec=o.t0?(now-o.t0)/1000:0;holdOff();if(n.b>=2)holdOn(st.i,n.b*600*[2,4/3,1][Math.min(2,stars(st.p))]);
       if(st.i<list().length-1){st.i++;draw();tell(n.b>=2?'Yes! Hold '+n.n+', then play '+list()[st.i].n:'Yes! Now play '+list()[st.i].n)}
       else{o.wait=true;o.peak=q;o.dip=q;if(n.b>=2){o.pend=sec;draw();tell('Yes! Last one, keep holding '+n.n)}else finish(sec)}if(!st.i)o.t0=0}}
-  else{o.hits=0;if(!ok&&got&&!(hold&&got===NM[list()[hold.i].keys[0][0]%12])&&(o.fresh||(!o.last&&st.i>0))&&now-o.at>700&&Date.now()-o.said>400){o.said=Date.now();tell('I hear '+got+'. Play '+x.n+' ('+x.keys.map(k=>NM[k[0]%12]).join(' ')+')')}}
+  else{o.hits=0;if(!ok&&got&&!(hold&&got===NM[list()[hold.i].keys[0][0]%12])&&(o.fresh||(!o.last&&st.i>0))&&now-o.at>700&&Date.now()-o.said>400&&(o.said=Date.now(),true)){o.said=Date.now();o.wr=o.wg===got+st.i?(o.wr||0)+1:1;o.wg=got+st.i;tell(o.wr>=3?'I still hear '+got+'. If you are pressing the yellow key, tap Stop listening, then Tune my keyboard.':'I hear '+got+'. Play '+x.n+' ('+x.keys.map(k=>NM[k[0]%12]).join(' ')+')')}}
 }
 let tun=[];try{const v=JSON.parse(localStorage.getItem('piano-tune')||'[]');if(Array.isArray(v))tun=v.filter(x=>Number.isFinite(x)&&Math.abs(x)<=.5).slice(-9)}catch(e){}
 const myTune=()=>{if(tun.length<3)return 0;const m=[...tun].sort((a,b)=>a-b)[tun.length>>1];return Math.abs(m)<.12?0:m}; // small differences are normal, so they are ignored
@@ -454,7 +458,7 @@ async function revive(){
     Object.assign(o,n,{hits:0,low:1,at:0,gap:80,wait:false,last:'',fresh:false,t0:0,alive:Date.now(),quiet:Date.now()});st.i=0;draw();o.id=setInterval(hear,15);tell('Microphone restarted. Start the line again from '+list()[0].n+'.')}
   catch(e){if(mic===o)endMic(DEAD)}finally{busyMic=false}
 }
-$('listen').onclick=async()=>{
+$('listen').onclick=async()=>{if(own)own.o=null;
   if(mic){endMic();return}
   if(busyMic)return;busyMic=true;stop();draw();tell('Asking to use the microphone…');
   try{
