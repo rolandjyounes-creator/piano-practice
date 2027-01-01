@@ -449,8 +449,8 @@ function duet(o,x,now,e){
   const prev=st.i?list()[st.i-1]:null,r=x.keys[0][0],rc=r%12,since=now-o.at;if(since<150)return{ok:false,got:''};
   let hit=false,wrong=0;
   for(const d of own||tun.length>2?[tu]:[0,.3,-.3]){
-    const A=[],D=[];let top=0;for(let n=55;n<=108;n++){A[n]=amp(L-NW,H1,n,d);D[n]=Math.max(0,A[n]-amp(L-NW-PV,H2,n,d));top=Math.max(top,A[n])}
-    const l=x.lk&&x.lk[0]%12,har=x.lk?[l,(l+7)%12,(l+4)%12]:[];let best=0,v=0,bw=0,vw=0;
+    const A=[],D=[];const ll=x.lh?x.lh[0]%12:-1;let top=0;for(let n=55;n<=108;n++){A[n]=amp(L-NW,H1,n,d);D[n]=Math.max(0,A[n]-amp(L-NW-PV,H2,n,d));const c=n%12;if(ll<0||c===rc||c!==ll&&c!==(ll+7)%12&&c!==(ll+4)%12)top=Math.max(top,A[n])}
+    const l=x.lh&&x.lh[0]%12,har=x.lh?[l,(l+7)%12,(l+4)%12]:[];let best=0,v=0,bw=0,vw=0;
     for(let n=55;n<=98;n++){const z=D[n]+.6*(D[n+12]||0)+.4*(D[n+19]||0);if(n%12===rc){if(z>v){v=z;best=n}}else if(z>vw&&!har.includes(n%12)){vw=z;bw=n}}
     if(!best||top<4e-4)continue;
     const q=prev&&prev.keys[0][0]%12===rc;let g;
@@ -460,7 +460,7 @@ function duet(o,x,now,e){
     if(g&&(amp(L-NW,H1,best+.5,d)>.97*A[best]||amp(L-NW,H1,best-.5,d)>.97*A[best]))g=false;
     if(g&&o.lv&&e<o.lv*.12)g=false;
     if(g){hit=true;break}if(!q&&bw&&vw>.5*top&&vw>v*1.6)wrong=bw}
-  o.h1=hit?(o.h1||0)+1:0;if(o.h1>=4)o.sr=now;
+  o.h1=hit?(o.h1||0)+1:0;if(o.h1>=3)o.sr=now;
   // second chance: the right note simply sounds on, steady, after something new was pressed
   if(!o.sr&&since>380&&!(prev&&prev.keys[0][0]%12===rc)){if(now-(o.cq||0)>45){o.cq=now;o.an.getFloatFrequencyData(o.f);const k=classes(o.f,sr/o.an.fftSize,tu-sh,sh),y=pitch(t.subarray(L-1536*2),sr),yc=y<0?-1:((Math.round(y-tu)%12)+12)%12;const f=y<0?9:Math.abs(y-tu-Math.round(y-tu)),ok=yc===rc&&f<(own||tun.length>2?.2:.4)&&Math.abs(y-(o.cy||0))<.06&&k.loud.has(rc);o.cy=y;o.cs=ok?(o.cs||0)+1:0;if(o.cs>=6){o.sr=now;o.cs=0}}}else o.cs=0;
   o.hw=!hit&&wrong&&since>500&&wrong===o.wb?(o.hw||0)+1:0;o.wb=wrong;
