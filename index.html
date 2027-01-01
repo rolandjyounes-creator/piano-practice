@@ -66,12 +66,12 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 .end{margin:0;padding:8px 6px 12px;font-size:14px;color:#ddd3c8;text-align:right}
 </style>
 <section class="case" aria-label="Keyboard">
-<div id="bar"><span></span><button id="again">Start again</button></div>
+<div id="bar"><span></span><button id="turn"></button><button id="again">Start again</button></div>
 <div class="now"><div id="name"></div><div id="say" aria-live="polite"></div></div>
-<div id="staff" role="img" aria-label="Music staff with the clé de sol. The yellow note is the one to play."></div>
+<div class="mid"><div id="staff" role="img" aria-label="Music staff with the clé de sol. The yellow note is the one to play."></div>
 <p id="rep"></p>
-<div id="ly" lang="mul" dir="auto"></div>
-<div id="kbl" hidden></div><p id="kbr" hidden>Right hand: right side of your keyboard</p><div id="kb"></div><p class="end" id="end"></p></section>
+<div id="ly" lang="mul" dir="auto"></div></div>
+<div class="keys"><div id="kbl" hidden></div><p id="kbr" hidden>Right side of your keyboard</p><div id="kb"></div></div><p class="end" id="end"></p></section>
 <style>
 .ctl{padding:16px;display:grid;gap:12px}
 .go{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.go button{min-height:58px;font-size:18px}
@@ -88,6 +88,7 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <div class="go"><button id="back">Back</button><button id="play">Play for me</button><button id="next">Next</button></div>
 <p id="heard" role="status" hidden></p>
 <button id="listen" aria-pressed="false">Listen to me</button>
+<p id="turnh">Listen to me opens sideways. Turn your phone on its side: the keys are bigger and your hand does not cover the microphone.</p>
 <button id="cal">Tune my keyboard</button>
 <div id="lvl" hidden><span style="min-width:6.4em">Microphone</span><div><i></i></div></div>
 <button id="hardb" aria-pressed="false">Repeat the hard part</button>
@@ -97,10 +98,38 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <div id="hbox"><p id="hlab">Hands (optional)</p><div class="row" id="hands"></div></div>
 <div id="seq"></div>
 <div id="mine" hidden><label for="own">Words of Mouranatah: type or paste the chorus, one line for each of the 4 lines</label><textarea id="own" rows="4" dir="auto" autocomplete="off"></textarea></div></section>
+<style>
+/* Sideways phone. Listening fills the screen: a thin bar, what to play, then the keys. */
+#turnh{margin:0;font-size:16px}#turnh[hidden],#turn[hidden]{display:none}
+.play #bar{gap:8px}.play #bar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.play #bar button{font-size:15px;padding:4px 10px}
+.wide main{max-width:none}
+.wide header{grid-template-columns:1.3fr 1fr 1fr;gap:10px;padding:12px 16px}.wide header>*{grid-column:1/-1}.wide .top{grid-column:1;justify-content:flex-start;gap:16px}.wide #dayb{grid-column:2;min-height:46px;font-size:16px}.wide #pgb{grid-column:3}.wide h1{font-size:20px;white-space:nowrap}.wide #pts{font-size:17px}.wide #dayb,.wide #pgb{font-size:15px;padding-inline:12px}.wide #dayb *{white-space:nowrap}.wide #steps{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}.wide #steps button{flex:1 0 auto;padding-block:4px}
+.wide .case{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:10px 16px 0;align-items:center}.wide .case>*{grid-column:1/-1}.wide .now{grid-column:1!important;min-height:0;padding:0;max-width:340px}.wide .mid{grid-column:2!important}
+.wide #name{font-size:50px;min-width:70px}.wide #name.two{font-size:38px;gap:12px;min-width:0}.wide #say{font-size:16px;line-height:1.3}.wide #say b{font-size:17px}
+.wide #staff{margin-bottom:4px}.wide #rep{min-height:0;margin-bottom:2px;font-size:16px}.wide #ly{min-height:0;padding:0 6px 6px}.wide #ly p{font-size:22px}.wide #ly .nx{display:none}.wide .end{padding:4px 0 8px}
+.wide .ctl{grid-template-columns:1fr 1fr;gap:10px 12px;padding:12px 16px}.wide .ctl>*{grid-column:1/-1}.wide .go{grid-column:1!important}.wide .go button,.wide #listen{min-height:50px;font-size:17px}.wide .go button{padding-inline:6px}.wide #listen{grid-column:2!important;grid-row:1}.wide .go{grid-row:1}.wide #cal{grid-column:1!important}.wide #hardb{grid-column:2!important}
+.wide.play main{position:fixed;inset:0;width:100vw;width:100dvw;height:100vh;height:100dvh;display:grid;background:var(--case);overflow:hidden;gap:6px 14px;padding:8px 14px 10px}
+.rot.wide.play main{inset:0 auto auto 100%;width:100vh;width:100dvh;height:100vw;height:100dvw;transform:rotate(90deg);transform-origin:0 0}
+.wide.play .case,.wide.play .ctl{display:contents}
+.wide.play :is(header,.tips,.go,.end,#cal,#hp,#goal,#speeds,#hbox,#seq,#mine,#turnh){display:none}
+.wide.play #bar{grid-area:bar;flex-wrap:nowrap;padding:0;gap:8px;margin-right:312px}.wide.play #bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wide.play #bar button,.wide.play #hardb,.wide.play #listen{min-height:44px;font-size:15px;padding:4px 10px;width:auto}
+.wide.play #listen{grid-area:bar!important;justify-self:end;width:128px;align-self:center}.wide.play #hardb{grid-area:bar!important;justify-self:end;width:168px;margin-right:136px;align-self:center;background:#ffffff26;color:#fff}
+.wide.play .now{grid-area:now!important;max-width:none}.wide.play .mid{grid-area:mid!important;align-self:center}.wide.play #heard{grid-area:hrd!important;font-size:16px;line-height:1.3;padding:8px 12px;background:#ffffff1c;align-self:end;overflow:auto;max-height:86px}.wide.play #lvl{grid-area:lvl!important;font-size:14px;gap:8px;align-self:start}.wide.play #lvl span{min-width:0!important}.wide.play #lvl div{background:#ffffff26}
+.wide.play main{grid-template:"bar bar bar" auto "now st hrd" auto "now rp lvl" auto "ly ly ly" auto "keys keys keys" minmax(0,1fr)/auto minmax(0,1fr) 180px}
+.wide .keys{display:grid;grid-template-rows:minmax(0,1fr)}.wide #kb,.wide.bothh #kb{height:150px}.wide.play .keys{grid-area:keys!important;min-height:0}.wide.play #kb,.wide.play.bothh #kb{height:100%;min-height:0}
+.wide.bothh .keys{grid-template:"l r" auto "l k" minmax(0,1fr)/5fr 11fr;gap:0 12px}.wide #kbl{grid-area:l;margin:0;display:flex;flex-direction:column}.wide #kbl[hidden]{display:none}.wide #kbl div{flex:1;height:auto;min-height:0}.wide #kbr{grid-area:r}.wide.bothh #kb{grid-area:k}.wide #kbl p,.wide #kbr{margin:0 2px 3px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wide.bothh .now{max-width:420px}.wide.play .w{padding-bottom:5px}
+.wide.low.play #ly p{font-size:19px;line-height:1.25}.wide.low.play main{gap:4px 14px;padding-block:6px}.wide.low.play #ly{padding-bottom:2px}.wide.low.play #staff{margin-bottom:0}
+.wide.tiny.play #bar button,.wide.tiny.play #hardb,.wide.tiny.play #listen{min-height:40px}.wide.tiny.play #name{font-size:42px}
+.wide.play main{grid-template-rows:auto auto auto auto minmax(108px,1fr)!important}.wide.play .mid{display:contents}.wide.play #staff{grid-area:st;align-self:center;margin:0}.wide.play #rep{grid-area:rp;margin:0}.wide.play #ly{grid-area:ly;padding:0 6px 4px}.wide.play .case:has(#staff[hidden]) .now{grid-column:1/3!important}.wide.play .case:has(#staff[hidden]) #rep:not(:empty){grid-area:lvl;font-size:14px;gap:5px;background:var(--case);z-index:1;justify-content:flex-start}.wide.bothh #say>*{display:inline-block;margin-right:12px}.wide.bothh #say .lf{display:block;margin:0}
+.wide.play #res{bottom:auto;top:58px;max-width:430px;padding:8px 16px}.wide.play #res b{font-size:24px}.wide.play #res span{font-size:16px;line-height:1.3;display:block}
+#staff[hidden]{display:none}.wide.play.bothh .now{max-width:min(400px,48vw)}.rot.wide.play.bothh .now{max-width:330px}.wide.play.bothh #name{font-size:34px}.wide.bothh #say{font-size:15px}.wide.bothh #say b{font-size:15px}
+body.bothh:not(.wide) #kbl div{height:112px}body.bothh.play:not(.wide) #kb{height:170px}.wide.play.bothh main{grid-template-columns:auto minmax(0,1fr) 150px!important}
+</style>
 <section class="tips"><h2>How to use it</h2><ul>
 <li>Press <b>Next</b>, look at the yellow keys, then press the same keys on your real keyboard.</li>
 <li><b>Same key again:</b> the dots above the words show how many times to press it. One dot fills for each press. Lift your finger between presses.</li>
-<li><b>Clé de sol:</b> the five lines show the same song in real music notes, and they move along as you play. The yellow note is the one to play now. A higher note sits higher. A full note is short, an empty note is held longer, and a small flag means quick. The notes are written in an easy octave, so they can look lower than the key you press.</li>
+<li><b>Clé de sol:</b> the five lines show the same song in real music notes, and they move along as you play. The yellow note is the one to play now. A higher note sits higher. A full note is short, an empty note is held longer, and a small flag means quick. In Both, they show the right hand; the left hand is the blue key. The notes are written in an easy octave, so they can look lower than the key you press.</li>
 <li><b>Karaoke:</b> the words are above the keyboard. The underlined one goes with the yellow key.</li>
 <li>The red circles are fingers, not counts: 1 thumb, 2 pointer, 3 middle, 4 ring, 5 pinky.</li>
 <li>The small numbers count the white keys from the right end of your keyboard.</li>
@@ -112,6 +141,7 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <li><b>Tune my keyboard:</b> do this once. Play the 8 white keys from C to C, and the page learns how your keyboard sounds. It then follows you better and ignores more voices. Use the piano sound (000) and no rhythm while you tune. After that you can try other sounds and a soft rhythm. Tune again if you change the keyboard, its octave or its transpose.</li>
 <li><b>Left hand (optional):</b> under the speeds, choose Right, Left or Both. First learn a song with Right. Then play Left alone: a few low, slow notes. Then Both: blue is the left hand, yellow is the right. The page moves on when it hears the right hand, and at the end it tells you how many left notes it heard. Any octave on the left side is fine. If your keyboard has a chord or accompaniment mode, turn it off, or the left side plays chords instead of notes. The stars for each are counted separately, so nothing you did is lost. Tune your keyboard first, and use the piano sound (000) with no rhythm.</li>
 <li><b>Repeat the hard part:</b> practise a few notes instead of the whole line. The page picks the place where you stopped or were slowest. To choose it yourself, tap Repeat the hard part, then tap the first and last note in the list. Play it 3 good times and you go back to the whole line.</li>
+<li><b>Sideways view:</b> Listen to me fills the screen sideways. Turn your phone on its side. It works even if rotation is locked on your phone. If you like it better standing up, tap Upright view.</li>
 <li><b>My progress:</b> shows all your songs: finished, started and not started. Tap a song to continue it. <b>Copy my progress</b> also gives a link that brings your stars to another phone.</li>
 <li><b>Talking:</b> the page ignores most voices, but singing a long steady note near the phone can still count. Stay close to the keyboard's speaker.</li>
 <li>Listening can't tell a low G from a high G, so check the yellow key yourself. Your sound stays on your phone and is not recorded.</li>
@@ -382,11 +412,11 @@ function paint(){
     if('CDFGA'.includes(l)&&n>HI){const G=on.get(v+1);k+=`<button class="k${G?' on'+(hold?' dr':''):v+1===nxt?' nx':''}" data-m="${v+1}" aria-label="${l} sharp" style="width:${62/N}%;left:${(i+1)*100/N-31/N}%">${G?`<span class="f">${G}</span>`:''}</button>`}}
   $('kb').innerHTML=w+k;
   $('hbox').hidden=!s.alt;if(s.alt)btn($('hands'),['Right','Left','Both'],hm(),i=>{stop();td=-1;st.h=i;st.i=0;draw();tell(['','Left hand only: slow, low notes. Hold each one for its counts.','Blue is your left hand, yellow is your right. Put your left hand on the left side of the keyboard. When a blue key lights up, press it together with the yellow one.'][i])});
-  $('staff').hidden=hm()>0;document.body.classList.toggle('bothh',hm()===2);const K2=$('kbl');K2.hidden=hm()!==2;
+  $('staff').hidden=hm()===1;document.body.classList.toggle('bothh',hm()===2);const K2=$('kbl');K2.hidden=hm()!==2;
   $('kbr').hidden=hm()!==2;$('name').classList.toggle('two',hm()===2);
   if(hm()===2){let h='',bk='';const M=s.pos[0]-s.pos[1]+1;for(let n=s.pos[0];n>=s.pos[1];n--){const v=midi(n),i=s.pos[0]-n,l=L[(n-1)%7],on=x.lk&&x.lk[0]===v,hd=!on&&x.lh&&x.lh[0]===v;
       h+=`<button class="w${on?' on':hd?' hd'+(mic&&mic.want&&mic.want.ok?' ok':''):''}" data-m="${v}" aria-label="Left hand ${l}, key ${n}">${on?`<span class="f">${x.lk[1]}</span>`:hd?'<em>hold</em>':''}${l}</button>`;if('CDFGA'.includes(l)&&n>s.pos[1])bk+=`<i class="k" style="width:${62/M}%;left:${(i+1)*100/M-31/M}%"></i>`}
-    K2.innerHTML='<p>Left hand: left side of your keyboard</p><div>'+h+bk+'</div>';
+    K2.innerHTML='<p>Left side of your keyboard</p><div>'+h+bk+'</div>';
     const ln=x.lk||x.lh;$('name').innerHTML=(ln?`<span class="lf"><small>${x.lk?'Left':'Left, hold'}</small>${NM[ln[0]%12]}</span>`:'')+`<span><small>Right</small>${x.n}</span>`;
     const e=document.createElement('span');e.className='lf';e.textContent=x.lk?'Left: '+['','thumb','pointer','middle','ring finger','pinky'][x.lk[1]]+', '+SPOT[NM[x.lk[0]%12]]:x.lh?'Left: keep holding '+NM[x.lh[0]%12]+'.':'Left: rest.';$('say').insertBefore(e,$('say').firstChild);$('say').querySelector('b').textContent='Right: key '+x.t.match(/\d+/)[0]+(x.t[0]==='B'?' (black, just right of it)':'')}
   $('seq').innerHTML=(loop?'<i>To choose the part yourself, tap its first note, then its last note.</i>':'')+full().map((a,i)=>(a.line?`<i>Line ${a.line}</i>`:'')+`<button data-i="${i}"${loop&&(loop.pick>=0?i===loop.pick:i>=loop.a&&i<=loop.b)?' class="lp"':''} aria-current="${i===st.i+(loop?loop.a:0)}">${a.n}</button>`).join('');
@@ -410,10 +440,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mic)end
 // Listening: one note is found by its pitch, a chord by checking that each of its notes is in the sound.
 const NM=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const tell=t=>{$('heard').hidden=!t;$('heard').textContent=t||''};
+// Sideways is the normal view for listening. On an upright phone the page turns itself, so it also works with rotation lock on.
+let upright=false;try{upright=localStorage.getItem('practice-upright')==='1'}catch(e){}
+function shape(){
+  const b=document.body.classList,play=b.contains('play'),land=innerWidth>innerHeight&&innerHeight<=560&&innerWidth>=560,tall=innerHeight>innerWidth&&innerWidth<=560,rot=tall&&play&&!upright,H=rot?innerWidth:innerHeight;document.body.style.setProperty('--vh',H+'px');b.toggle('low',H<=350);b.toggle('tiny',H<=318);
+  const was=b.contains('wide');b.toggle('wide',land||rot);b.toggle('rot',rot);$('turnh').hidden=!tall||upright;$('turn').hidden=!tall;$('turn').textContent=upright?'Sideways view':'Upright view';return was!==(land||rot)}
+let sized=0;addEventListener('resize',()=>{clearTimeout(sized);sized=setTimeout(()=>{shape();draw()},120)});
+$('turn').onclick=()=>{upright=!upright;try{localStorage.setItem('practice-upright',upright?'1':'0')}catch(e){}shape();draw()};
 function endMic(t){
   flush();holdOff();if(cal){calEnd();setTimeout(draw,0)}
   if(mic){clearInterval(mic.id);mic.stream.getTracks().forEach(x=>x.onended=null);mic.stream.getTracks().forEach(x=>x.stop());mic.ctx.close().catch(()=>{});mic=null}session('playback');
-  document.body.classList.remove('play');$('lvl').hidden=true;$('listen').textContent='Listen to me';$('listen').setAttribute('aria-pressed','false');tell(t)}
+  const was=document.body.classList.contains('play');document.body.classList.remove('play');shape();if(was&&document.body.classList.contains('wide'))document.querySelector('.case').scrollIntoView();$('lvl').hidden=true;$('listen').textContent='Listen to me';$('listen').setAttribute('aria-pressed','false');tell(t)}
 function pitch(b,sr){
   const W=1024,M=Math.min(b.length-W-1,Math.ceil(sr/120)),d=new Float32Array(M+1);let sum=0;
   for(let t=1;t<=M;t++){let e=0;for(let i=0;i<W;i++){const q=b[i]-b[i+t];e+=q*q}sum+=e;d[t]=sum?e*t/sum:1}
@@ -597,7 +634,7 @@ $('listen').onclick=async()=>{if(own)own.o=null;
   try{
     const n=await openMic();tries=0;
     mic={...n,quiet:Date.now(),alive:Date.now(),t:new Float32Array(16384),f:new Float32Array(8192),hits:0,last:'',low:1,at:0,gap:80,wait:false,peak:0,dip:0,t0:0,fresh:false,said:0,pp:-1,still:0,yh:0,nh:0,lp:0,lv:0};
-    document.body.classList.add('play');scrollTo(0,0);$('lvl').hidden=false;mic.id=setInterval(hear,15);$('listen').textContent='Stop listening';$('listen').setAttribute('aria-pressed','true');
+    document.body.classList.add('play');shape();scrollTo(0,0);$('lvl').hidden=false;mic.id=setInterval(hear,15);$('listen').textContent='Stop listening';$('listen').setAttribute('aria-pressed','true');
     tell('Listening. Play '+list()[st.i].n);
   }catch(e){endMic(e&&e.name==='NotFoundError'?'No microphone was found.':'The microphone is not available here. The Claude app does not allow it, so open this page in Safari or Chrome. If you are in Safari already, reload the page, tap Listen to me and choose Allow.')}
   finally{busyMic=false}
@@ -622,6 +659,7 @@ $('pgl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.
 $('pgc').onclick=async()=>{const t=progText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=$('pgt');a.value=t;a.hidden=false;a.focus();a.select();try{ok=document.execCommand('copy')}catch(z){}if(ok)a.hidden=true}$('pgc').textContent=ok?'Copied ✓ Now paste it in the chat':'Hold the text below, then Copy'};
 try{const h=decodeURIComponent(location.hash).match(/^#p=(\d+)~([\d.\-lb]*)~([\d.]*)$/);if(h){const z={r:pr.r,pts:Math.min(1e6,+h[1]),stars:{},days:h[3].split('.').filter(x=>/^\d{8}$/.test(x)).map(x=>x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6))};
   for(const q of h[2].split('.')){const [a,r]=q.split('-'),i=parseInt(a),h=/[lb]$/.test(a)?a.slice(-1):'';if(r&&S[i])[...r].forEach((c,p)=>{if(+c)z.stars[i+'-'+p+h]=Math.min(3,+c)})}merge(z);keep();history.replaceState(null,'',location.pathname)}}catch(e){}
+shape();
 draw();
 }
 </script></body></html>
