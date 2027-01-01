@@ -132,7 +132,7 @@ body.bothh:not(.wide) #kbl div{height:112px}body.bothh.play:not(.wide) #kb{heigh
 <li><b>Clé de sol:</b> the five lines show the same song in real music notes, and they move along as you play. The yellow note is the one to play now. A higher note sits higher. A full note is short, an empty note is held longer, and a small flag means quick. In Both, they show the right hand; the left hand is the blue key. The notes are written in an easy octave, so they can look lower than the key you press.</li>
 <li><b>Karaoke:</b> the words are above the keyboard. The underlined one goes with the yellow key.</li>
 <li>The red circles are fingers, not counts: 1 thumb, 2 pointer, 3 middle, 4 ring, 5 pinky.</li>
-<li>The small numbers count the white keys from the right end of your keyboard.</li>
+<li>The small numbers count the white keys from the right end of your keyboard, for the left hand too.</li>
 <li>Press <b>Listen to me</b> and the page waits for you: play the yellow keys, and it moves on as soon as it hears the right ones, even before you finish holding the note. To repeat a line, tap its button at the top. Keep the phone near the speaker, in a quiet room, with a piano sound and no rhythm playing.</li>
 <li><b>Today's practice:</b> four small tasks, about 10 minutes. Each finished day adds to your days in a row.</li>
 <li><b>Stars:</b> 1 star for Slow, 2 for Medium, 3 for Normal speed. 3 stars open the next line. Finishing slowly still gives 10 points. Only Listen to me gives stars.</li>
@@ -415,10 +415,10 @@ function paint(){
   $('staff').hidden=hm()===1;document.body.classList.toggle('bothh',hm()===2);const K2=$('kbl');K2.hidden=hm()!==2;
   $('kbr').hidden=hm()!==2;$('name').classList.toggle('two',hm()===2);
   if(hm()===2){let h='',bk='';const M=s.pos[0]-s.pos[1]+1;for(let n=s.pos[0];n>=s.pos[1];n--){const v=midi(n),i=s.pos[0]-n,l=L[(n-1)%7],on=x.lk&&x.lk[0]===v,hd=!on&&x.lh&&x.lh[0]===v;
-      h+=`<button class="w${on?' on':hd?' hd'+(mic&&mic.want&&mic.want.ok?' ok':''):''}" data-m="${v}" aria-label="Left hand ${l}, key ${n}">${on?`<span class="f">${x.lk[1]}</span>`:hd?'<em>hold</em>':''}${l}</button>`;if('CDFGA'.includes(l)&&n>s.pos[1])bk+=`<i class="k" style="width:${62/M}%;left:${(i+1)*100/M-31/M}%"></i>`}
+      h+=`<button class="w${on?' on':hd?' hd'+(mic&&mic.want&&mic.want.ok?' ok':''):''}" data-m="${v}" aria-label="Left hand ${l}, key ${n}">${on?`<span class="f">${x.lk[1]}</span>`:hd?'<em>hold</em>':''}${l}<small>${n}</small></button>`;if('CDFGA'.includes(l)&&n>s.pos[1])bk+=`<i class="k" style="width:${62/M}%;left:${(i+1)*100/M-31/M}%"></i>`}
     K2.innerHTML='<p>Left side of your keyboard</p><div>'+h+bk+'</div>';
     const ln=x.lk||x.lh;$('name').innerHTML=(ln?`<span class="lf"><small>${x.lk?'Left':'Left, hold'}</small>${NM[ln[0]%12]}</span>`:'')+`<span><small>Right</small>${x.n}</span>`;
-    const e=document.createElement('span');e.className='lf';e.textContent=x.lk?'Left: '+['','thumb','pointer','middle','ring finger','pinky'][x.lk[1]]+', '+SPOT[NM[x.lk[0]%12]]:x.lh?'Left: keep holding '+NM[x.lh[0]%12]+'.':'Left: rest.';$('say').insertBefore(e,$('say').firstChild);$('say').querySelector('b').textContent='Right: key '+x.t.match(/\d+/)[0]+(x.t[0]==='B'?' (black, just right of it)':'')}
+    const e=document.createElement('span');e.className='lf';const lk=x.lk?s.pos[0]-[0,1,2,3,4].find(i=>midi(s.pos[0]-i)===x.lk[0]):0;e.textContent=x.lk?'Left: key '+lk+', '+['','thumb','pointer','middle','ring finger','pinky'][x.lk[1]]+', '+SPOT[NM[x.lk[0]%12]]:x.lh?'Left: keep holding '+NM[x.lh[0]%12]+'.':'Left: rest.';$('say').insertBefore(e,$('say').firstChild);$('say').querySelector('b').textContent='Right: key '+x.t.match(/\d+/)[0]+(x.t[0]==='B'?' (black, just right of it)':'')}
   $('seq').innerHTML=(loop?'<i>To choose the part yourself, tap its first note, then its last note.</i>':'')+full().map((a,i)=>(a.line?`<i>Line ${a.line}</i>`:'')+`<button data-i="${i}"${loop&&(loop.pick>=0?i===loop.pick:i>=loop.a&&i<=loop.b)?' class="lp"':''} aria-current="${i===st.i+(loop?loop.a:0)}">${a.n}</button>`).join('');
   const A=list(),same=(a,b)=>a&&b&&a.keys.map(k=>k[0]).join()===b.keys.map(k=>k[0]).join();
   let a0=st.i,a1=st.i;while(same(A[a0-1],x))a0--;while(same(A[a1+1],x))a1++;const tot=a1-a0+1,no=st.i-a0+(hold&&!timer?1:0);
