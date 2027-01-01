@@ -60,7 +60,8 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 #pgl button{position:relative;overflow:hidden;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;text-align:start;background:var(--deep);padding-bottom:14px}#pgl small{font-size:15px;font-weight:400;white-space:nowrap}#pgl i{position:absolute;left:0;bottom:0;height:5px;width:var(--w);background:var(--gold)}
 #pgc{width:100%;background:var(--gold);color:#221a08}#pgt{width:100%;height:120px;margin-top:10px;font-size:16px}
 :root{--blue:#8fd0ff}#hlab{margin:0 0 6px;font-size:16px}#hands{flex-wrap:nowrap}#hands button{padding:8px 6px}#hbox[hidden],.play #hbox{display:none}
-#kbl{display:grid;grid-template-columns:auto repeat(5,1fr);gap:0 0;height:84px;margin:0 0 10px;align-items:stretch}#kbl[hidden]{display:none}#kbl b{align-self:center;color:var(--blue);font-size:16px;line-height:1.2;padding:0 12px 0 6px}#kbl .w{min-width:0;padding-bottom:5px}#kbl .on{background:var(--blue)}#kbl .hd{background:linear-gradient(#8fd0ff66,#8fd0ff66),var(--key)}#kbl .f{background:#0b4a75;margin-bottom:2px}
+#kbl{margin:0 0 12px}#kbl[hidden],#kbr[hidden]{display:none}#kbl p,#kbr{margin:0 6px 5px;font-size:16px;font-weight:600;color:var(--blue)}#kbr{color:var(--gold)}#kbl div{position:relative;display:flex;height:132px;border-top:5px solid #2b7fb8}#kbl .w{min-width:0;padding-bottom:6px;font-size:19px}#kbl .k{pointer-events:none}#kbl .on{background:var(--blue)}#kbl .hd{background:linear-gradient(#8fd0ff77,#8fd0ff77),var(--key)}#kbl .f{background:#0b4a75}#kbl em{font-size:14px;font-style:normal}#kbl .ok em::after{content:' ✓'}
+#name.two{display:flex;gap:14px;font-size:44px;min-width:0;flex:none}.bothh #kb,.play.bothh #kb{height:190px}.bothh #ly{min-height:0;padding-bottom:10px}.bothh #ly .nx{display:none}#name.two small{display:block;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap}#name.two .lf{color:var(--blue)}
 #say .lf{color:var(--blue);font-weight:600}
 .end{margin:0;padding:8px 6px 12px;font-size:14px;color:#ddd3c8;text-align:right}
 </style>
@@ -70,7 +71,7 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <div id="staff" role="img" aria-label="Music staff with the clé de sol. The yellow note is the one to play."></div>
 <p id="rep"></p>
 <div id="ly" lang="mul" dir="auto"></div>
-<div id="kbl" hidden></div><div id="kb"></div><p class="end" id="end"></p></section>
+<div id="kbl" hidden></div><p id="kbr" hidden>Right hand: right side of your keyboard</p><div id="kb"></div><p class="end" id="end"></p></section>
 <style>
 .ctl{padding:16px;display:grid;gap:12px}
 .go{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}.go button{min-height:58px;font-size:18px}
@@ -109,7 +110,7 @@ header{padding:22px 16px 14px;display:grid;gap:14px}
 <li>The key with a yellow outline is the next one.</li>
 <li><b>Long notes:</b> for a note of 2 counts or more, the yellow drains away after you press it. Hold the key until the yellow is gone. If you go on early, the page still follows you.</li>
 <li><b>Tune my keyboard:</b> do this once. Play the 8 white keys from C to C, and the page learns how your keyboard sounds. It then follows you better and ignores more voices. Use the piano sound (000) and no rhythm while you tune. After that you can try other sounds and a soft rhythm. Tune again if you change the keyboard, its octave or its transpose.</li>
-<li><b>Left hand (optional):</b> under the speeds, choose Right, Left or Both. First learn a song with Right. Then play Left alone: a few low, slow notes. Then Both: blue is the left hand, yellow is the right. The stars for each are counted separately, so nothing you did is lost. Tune your keyboard first, and use the piano sound (000) with no rhythm.</li>
+<li><b>Left hand (optional):</b> under the speeds, choose Right, Left or Both. First learn a song with Right. Then play Left alone: a few low, slow notes. Then Both: blue is the left hand, yellow is the right. The page moves on when it hears the right hand, and at the end it tells you how many left notes it heard. Any octave on the left side is fine. If your keyboard has a chord or accompaniment mode, turn it off, or the left side plays chords instead of notes. The stars for each are counted separately, so nothing you did is lost. Tune your keyboard first, and use the piano sound (000) with no rhythm.</li>
 <li><b>Repeat the hard part:</b> practise a few notes instead of the whole line. The page picks the place where you stopped or were slowest. To choose it yourself, tap Repeat the hard part, then tap the first and last note in the list. Play it 3 good times and you go back to the whole line.</li>
 <li><b>My progress:</b> shows all your songs: finished, started and not started. Tap a song to continue it. <b>Copy my progress</b> also gives a link that brings your stars to another phone.</li>
 <li><b>Talking:</b> the page ignores most voices, but singing a long steady note near the phone can still count. Stay close to the keyboard's speaker.</li>
@@ -218,6 +219,7 @@ tune("Bo'ooto dMor Yaqoob (كسر الخبز)",15,8,['14:1:1 12:3:2 13:2:1 12:3:
 tune('عساكرُ السما',15,8,['14:1:1 12#:3:2 14:1:1 13:2:1 12#:3:1 11:4:1 12#:3:1 13:2:1 14:1:3','14:1:1 10:4:4 9:5:4 10:4:1 9:5:1 10:4:1 11:3:1 12#:2:4','10:4:1 9:5:1 10:4:1 11:3:1 12#:2:2 13:1:2 14:1:3','12#:3:2 11:4:2 12#:3:2 13:2:2 14:1:4'],[0,1,2,0,1,2,0,1,2,3]);
 tune('Qabel Moran (تذكار الموتى)',15,8,['14:1:1 14:1:1 14:1:1 13:2:1 12#:3:2 12#:3:2 13:2:2','13:2:1 13:2:1 14:1:1 13:2:1 12#:3:2 12#:3:1 13:2:1 14:1:2','11:4:1 11:4:1 11:4:1 11:4:1 12#:3:2 13:2:1 14:1:1 13:2:2','13:2:1 13:2:1 14:1:1 13:2:1 12#:3:2 12#:3:1 13:2:1 14:1:4'],[0,1,2,3]);
 dress(20);
+const SPOT={C:'just left of the 2 black keys',D:'between the 2 black keys',E:'just right of the 2 black keys',F:'just left of the 3 black keys',G:'between the 1st and 2nd of the 3 black keys',A:'between the 2nd and 3rd of the 3 black keys',B:'just right of the 3 black keys'};
 // Optional left hand: one low note at a time, "letter:counts" for each line, "-" is a rest. The hand stays on five keys. In the Syriac chants it follows the simple chords (D, G, A) printed in the Maronite Music Book where there are any; the rest is a plain practice part.
 const LEFT_MASS={'قال الربُّ':['-:1 D:6','D:4 G:4 D:6','D:4 G:4 E:4 A:4 D:2','D:8 A:2 D:6','D:10 G:2 D:2','D:4 G:6 D:2','D:6 A:2 D:2 A:2 D:4'],'Ehno Ehno (Bread of Life)':['D:6 G:4','D:6 G:4 A:2','D:8 A:2 D:4'],'Msheeho Natareh (Incense, البخور)':['F:4 C:2 F:10 C:2','F:6 C:2 F:2 G:2 C:2 D:3','-:1 G:2 C:2 F:4 C:2 F:2','F:2 D:4 G:2 C:2 F:4','-:1 G:2 C:2 F:6 C:2 F:2','F:8 C:2 F:2','F:4 D:4 G:2 C:2 F:4'],'Lmaryam Yoldat Aloho (لمريم)':['C:5','C:2 F:6 G:2 C:2','F:8 G:4','C:6 F:2 G:2 C:2'],"Bo'ooto dMor Yaqoob (كسر الخبز)":['-:1 D:4 G:4 D:2','D:2 F:4 D:4 G:4 D:2','D:2 A:2 D:3'],'عساكرُ السما':['-:1 D:4 A:4 D:3','-:1 D:4 G:4 A:4 D:4','D:4 A:4 D:3','D:4 A:4 D:4'],'Qabel Moran (تذكار الموتى)':['D:8 A:2','A:4 D:2 A:2 D:2','G:4 D:4 A:2','A:4 D:2 A:2 D:4']};
 const LK={C:29,D:28,E:27,F:26,G:25,A:24,B:23},LEFT={
@@ -248,7 +250,7 @@ S.forEach(g=>{const R=LEFT[g.n]||LEFT_MASS[g.n];if(!R)return;const all=R.join(' 
   const rows=R.map((x,l)=>{const E=x.split(' ').map(q=>{const [a,b]=q.split(':');return{k:LK[a],b:+b,f:a==='-'?0:LK[a]-lo+5}}),right=g.steps[l][1],both=[],left=[];let t=0,j=0,at=0,cur=null;
     for(const n of right){let go=null;if(E[j]&&Math.abs(at-t)<.01){cur=E[j].f?[midi(E[j].k),E[j].f]:null;go=cur;at+=E[j].b;j++}both.push({...n,lk:go,lh:cur});t+=n.b}
     if(j<E.length||Math.abs(at-t)>.01)throw Error('Left hand does not fit '+g.n+' line '+(l+1));
-    E.filter(q=>q.f).forEach((q,i)=>left.push({n:nm(q.k),cue:cnt(q.b),line:i?0:l+1,b:q.b,keys:[[midi(q.k),q.f]],t:'White key '+q.k+' from the right'}));return[left,both]});
+    E.filter(q=>q.f).forEach((q,i)=>left.push({n:nm(q.k),cue:cnt(q.b),line:i?0:l+1,b:q.b,keys:[[midi(q.k),q.f]],t:'Left side: '+nm(q.k)+', '+SPOT[nm(q.k)]}));return[left,both]});
   const ord=g.ord||rows.map((_,i)=>i),mk=z=>g.steps.map((t,i)=>[t[0],i<rows.length?rows[i][z]:ord.flatMap(l=>rows[l][z]).map((n,k)=>z?{...n,...pickLy(t[1][k])}:n)]);g.alt=[null,mk(0),mk(1)]});
 function pickLy(n){const o={};for(const k of['ly','at','own','cue','line'])if(k in n)o[k]=n[k];return o}
 const LEVELS=[[11,ABA,EASY,GOD,8,7,9,26],[QAL+6,QAL+1,LAY,4,10,5,2,12,18,20,22,21,QAL+4],[QAL,QAL+3,QAL+5,QAL+2,SHA,1,3,14,13,15,17,24,23,25],[16,6,0,GOD+1]],lev=i=>LEVELS.findIndex(a=>a.includes(i))+1; // easiest first
@@ -379,10 +381,14 @@ function paint(){
     w+=`<button class="w${F?' on'+(hold?' dr':''):v===nxt?' nx':''}" data-m="${v}" aria-label="${l}, key ${n}">${F?`<span class="f">${F}</span>`:''}${l}<small>${n}</small></button>`;
     if('CDFGA'.includes(l)&&n>HI){const G=on.get(v+1);k+=`<button class="k${G?' on'+(hold?' dr':''):v+1===nxt?' nx':''}" data-m="${v+1}" aria-label="${l} sharp" style="width:${62/N}%;left:${(i+1)*100/N-31/N}%">${G?`<span class="f">${G}</span>`:''}</button>`}}
   $('kb').innerHTML=w+k;
-  $('hbox').hidden=!s.alt;if(s.alt)btn($('hands'),['Right','Left','Both'],hm(),i=>{stop();td=-1;st.h=i;st.i=0;draw();tell(['','Left hand only: slow, low notes. Hold each one for its counts.','Both hands: blue is your left hand, yellow is your right. When both light up, press them together. Tune your keyboard first, it helps me hear both.'][i])});
-  $('staff').hidden=hm()===1;const K2=$('kbl');K2.hidden=hm()!==2;
-  if(hm()===2){let h='<b>Left<br>hand</b>';for(let n=s.pos[0];n>=s.pos[1];n--){const v=midi(n),on=x.lk&&x.lk[0]===v,hd=!on&&x.lh&&x.lh[0]===v;h+=`<button class="w${on?' on':hd?' hd':''}" data-m="${v}" aria-label="Left hand ${L[(n-1)%7]}, key ${n}">${on?`<span class="f">${x.lk[1]}</span>`:''}${L[(n-1)%7]}<small>${n}</small></button>`}K2.innerHTML=h;
-    if(x.lk||x.lh){const e=document.createElement('span');e.className='lf';e.textContent=x.lk?'Left hand with it: '+NM[x.lk[0]%12]+', '+['','thumb','pointer','middle','ring','pinky'][x.lk[1]]:'Left hand: keep holding '+NM[x.lh[0]%12];$('say').insertBefore(e,$('say').lastChild)}}
+  $('hbox').hidden=!s.alt;if(s.alt)btn($('hands'),['Right','Left','Both'],hm(),i=>{stop();td=-1;st.h=i;st.i=0;draw();tell(['','Left hand only: slow, low notes. Hold each one for its counts.','Blue is your left hand, yellow is your right. Put your left hand on the left side of the keyboard. When a blue key lights up, press it together with the yellow one.'][i])});
+  $('staff').hidden=hm()>0;document.body.classList.toggle('bothh',hm()===2);const K2=$('kbl');K2.hidden=hm()!==2;
+  $('kbr').hidden=hm()!==2;$('name').classList.toggle('two',hm()===2);
+  if(hm()===2){let h='',bk='';const M=s.pos[0]-s.pos[1]+1;for(let n=s.pos[0];n>=s.pos[1];n--){const v=midi(n),i=s.pos[0]-n,l=L[(n-1)%7],on=x.lk&&x.lk[0]===v,hd=!on&&x.lh&&x.lh[0]===v;
+      h+=`<button class="w${on?' on':hd?' hd'+(mic&&mic.want&&mic.want.ok?' ok':''):''}" data-m="${v}" aria-label="Left hand ${l}, key ${n}">${on?`<span class="f">${x.lk[1]}</span>`:hd?'<em>hold</em>':''}${l}</button>`;if('CDFGA'.includes(l)&&n>s.pos[1])bk+=`<i class="k" style="width:${62/M}%;left:${(i+1)*100/M-31/M}%"></i>`}
+    K2.innerHTML='<p>Left hand: left side of your keyboard</p><div>'+h+bk+'</div>';
+    const ln=x.lk||x.lh;$('name').innerHTML=(ln?`<span class="lf"><small>${x.lk?'Left':'Left, hold'}</small>${NM[ln[0]%12]}</span>`:'')+`<span><small>Right</small>${x.n}</span>`;
+    const e=document.createElement('span');e.className='lf';e.textContent=x.lk?'Left: '+['','thumb','pointer','middle','ring finger','pinky'][x.lk[1]]+', '+SPOT[NM[x.lk[0]%12]]:x.lh?'Left: keep holding '+NM[x.lh[0]%12]+'.':'Left: rest.';$('say').insertBefore(e,$('say').firstChild);$('say').querySelector('b').textContent='Right: key '+x.t.match(/\d+/)[0]+(x.t[0]==='B'?' (black, just right of it)':'')}
   $('seq').innerHTML=(loop?'<i>To choose the part yourself, tap its first note, then its last note.</i>':'')+full().map((a,i)=>(a.line?`<i>Line ${a.line}</i>`:'')+`<button data-i="${i}"${loop&&(loop.pick>=0?i===loop.pick:i>=loop.a&&i<=loop.b)?' class="lp"':''} aria-current="${i===st.i+(loop?loop.a:0)}">${a.n}</button>`).join('');
   const A=list(),same=(a,b)=>a&&b&&a.keys.map(k=>k[0]).join()===b.keys.map(k=>k[0]).join();
   let a0=st.i,a1=st.i;while(same(A[a0-1],x))a0--;while(same(A[a1+1],x))a1++;const tot=a1-a0+1,no=st.i-a0+(hold&&!timer?1:0);
@@ -430,27 +436,35 @@ function classes(f,hz,tu=0,sh=0){
   const at=n=>{const c=440*2**((n-69+tu)/12)/hz;let v=-200;for(let i=Math.round(c)-1;i<=Math.round(c)+1;i++)v=Math.max(v,f[i]);return v};
   const v=[];for(let n=47;n<=80;n++)v[n]=at(n);const top=Math.max(...v.slice(48,80)),out=new Set();out.loud=new Set();
   for(let n=48;n<80;n++)if(v[n]>top-20&&v[n]>v[n-1]+4&&v[n]>v[n+1]+4){const q=((n-sh)%12+12)%12;out.add(q);if(v[n]>top-13)out.loud.add(q)}return out}
-// Both hands: the left note keeps ringing under the tune, so look only at what has just been added to the sound, in the high part for the right hand and among this song's few low notes for the left.
+// Both hands: the right hand moves the page on. The left hand is listened for as well, but it never blocks: low notes are weak on small speakers and phone microphones.
+// The left note keeps ringing under the tune, so look at what has just been added to the sound.
 function duet(o,x,now,e){
-  const t=o.t,L=t.length,sr=o.ctx.sampleRate,oc=oct.length>3?[...oct].sort((a,b)=>a-b)[oct.length>>1]:0,d=own?own.d+12*(own.o||0):myTune()+12*oc,amp=(o,h,n)=>{const w=2*Math.PI*440*2**((n+d-69)/12)/sr;if(w>3)return 0;const c=2*Math.cos(w);let a=0,b=0;for(let i=0;i<h.length;i++){const z=c*a-b+t[o+i]*h[i];b=a;a=z}return Math.sqrt(Math.max(0,a*a+b*b-c*a*b))};
-  if(o.dk!==st.s+'-'+st.p+'-'+st.i){o.dk=st.s+'-'+st.p+'-'+st.i;o.sl=o.sr=0;o.h1=o.h2=o.hw=0;o.am=null;o.bm=null}
-  const r=x.keys[0][0],prev=list()[st.i-1],since=now-o.at,A=[],D=[];let top=0;
-  for(let n=62;n<=108;n++){A[n]=amp(L-NW,H1,n);D[n]=Math.max(0,A[n]-amp(L-NW-PV,H2,n));top=Math.max(top,A[n])}
-  if(!o.sr){let best=0,v=0;const l=x.lk&&x.lk[0],har=l?[12,19,24,28,31,34,36].map(q=>l+q):[];
-    for(let n=62;n<=98;n++){const z=D[n]+.6*(D[n+12]||0)+.4*(D[n+19]||0);if(z>v&&(n===r||!har.includes(n))){v=z;best=n}}
-    let hit=false;if(since<170){}
-    else if(prev&&prev.keys[0][0]===r&&st.i>0){if(o.am===null||A[r]<o.am)o.am=A[r];hit=A[r]>o.am*1.35&&D[r]>.12*A[r]&&A[r]>.2*top}
-    else hit=best%12===r%12&&v>.28*top&&D[r]>.25*A[r];
-    if(hit&&l&&har.includes(r)&&A[r]<.4*amp(L-NW,H1,l))hit=false;
-    if(hit&&amp(L-NW,H1,r+.5)>.93*A[r]||hit&&amp(L-NW,H1,r-.5)>.93*A[r])hit=false;if(hit&&o.lv&&e<o.lv*.2)hit=false;if(hit){let u=0,k=0;for(let n=62;n<=108;n++)if((n-r)%12&&(n-r)%12!==7&&(n-r)%12!==-5&&(!x.lh||![0,3,4,7,10].includes((n-x.lh[0])%12))){u=Math.max(u,D[n]);k++}if(u>.55*D[r])hit=false}
-    o.h1=hit?(o.h1||0)+1:0;if(o.h1>=3)o.sr=now;
-    o.hw=!hit&&!l&&since>500&&best&&best%12!==r%12&&v>.5*top&&best===o.wb?(o.hw||0)+1:0;o.wb=best}
-  if(x.lk&&!o.sl){const l=x.lk[0],W=[1,.7,.3],C=[...new Set(list().filter(q=>q.lk).map(q=>q.lk[0]))];let best=0,v=0,lev=0;
-    for(const n of C){let u=0,a=0;W.forEach((g,j)=>{const m=n+[0,12,19][j],p=amp(L-PV,H2,m);a+=g*p;u+=g*Math.max(0,p-amp(L-2*PV,H2,m))});if(u>v){v=u;best=n;lev=a}}
-    o.h2=since>90&&best===l&&v>.25*lev&&lev>.0012?(o.h2||0)+1:0;if(o.h2>=2)o.sl=now}
-  if(o.sr&&now-o.sr>2500)o.sr=0;if(o.sl&&now-o.sl>2500)o.sl=0;
-  if(x.lk&&o.sr&&!o.sl&&now-o.sr>700&&now-o.said>900){o.said=now;tell('Good '+x.n+'. Together with it, press '+NM[x.lk[0]%12]+' with your left hand.')}
-  return{ok:!!o.sr&&(!x.lk||!!o.sl),got:o.hw>=5?NM[o.wb%12]:''}}
+  const t=o.t,L=t.length,sr=o.ctx.sampleRate,tu=own?own.d:myTune(),sh=Math.round(tu),amp=(s0,h,n,d)=>{const w=2*Math.PI*440*2**((n+d-69)/12)/sr;if(w>3)return 0;const c=2*Math.cos(w);let a=0,b=0;for(let i=0;i<h.length;i++){const z=c*a-b+t[s0+i]*h[i];b=a;a=z}return Math.sqrt(Math.max(0,a*a+b*b-c*a*b))};
+  const id=st.s+'-'+st.p+'-'+st.i;if(o.dk!==id){o.dk=id;o.sl=o.sr=0;o.h1=o.h2=o.h3=o.hw=0;o.am=null}
+  // left
+  const low=l=>{const C=[...new Set(list().filter(q=>q.lk).map(q=>q.lk[0]))];let best=0,v=0,lev=0;for(const n of C){let u=0,a=0;[[0,.8],[12,1],[19,.5]].forEach(([k,g])=>{const p=amp(L-PV,H2,n+k,tu);a+=g*p;u+=g*Math.max(0,p-amp(L-2*PV,H2,n+k,tu))});if(u>v){v=u;best=n;lev=a}}return best===l&&v>.2*lev&&lev>5e-4};
+  if(x.lk&&!o.sl){o.h2=low(x.lk[0])?(o.h2||0)+1:0;if(o.h2>=2)o.sl=now}
+  if(o.want&&!o.want.ok&&now-o.want.at<900){o.h3=low(o.want.l)?(o.h3||0)+1:0;if(o.h3>=2){o.want.ok=true;o.lc++;const k=$('kbl').querySelector('.hd');if(k)k.classList.add('ok')}}
+  // right
+  const prev=st.i?list()[st.i-1]:null,r=x.keys[0][0],rc=r%12,since=now-o.at;if(since<150)return{ok:false,got:''};
+  let hit=false,wrong=0;
+  for(const d of own||tun.length>2?[tu]:[0,.3,-.3]){
+    const A=[],D=[];let top=0;for(let n=55;n<=108;n++){A[n]=amp(L-NW,H1,n,d);D[n]=Math.max(0,A[n]-amp(L-NW-PV,H2,n,d));top=Math.max(top,A[n])}
+    const l=x.lk&&x.lk[0]%12,har=x.lk?[l,(l+7)%12,(l+4)%12]:[];let best=0,v=0,bw=0,vw=0;
+    for(let n=55;n<=98;n++){const z=D[n]+.6*(D[n+12]||0)+.4*(D[n+19]||0);if(n%12===rc){if(z>v){v=z;best=n}}else if(z>vw&&!har.includes(n%12)){vw=z;bw=n}}
+    if(!best||top<4e-4)continue;
+    const q=prev&&prev.keys[0][0]%12===rc;let g;
+    if(q){const a=A[best];if(o.am===null||a<o.am)o.am=a;g=a>o.am*1.3&&D[best]>.1*a&&a>.15*top}
+    else g=v>.2*top&&D[best]>.2*A[best]&&v>vw*.8;
+    // a key holds one pitch in tune, a voice slides across the cracks
+    if(g&&(amp(L-NW,H1,best+.5,d)>.97*A[best]||amp(L-NW,H1,best-.5,d)>.97*A[best]))g=false;
+    if(g&&o.lv&&e<o.lv*.12)g=false;
+    if(g){hit=true;break}if(!q&&bw&&vw>.5*top&&vw>v*1.6)wrong=bw}
+  o.h1=hit?(o.h1||0)+1:0;if(o.h1>=4)o.sr=now;
+  // second chance: the right note simply sounds on, steady, after something new was pressed
+  if(!o.sr&&since>380&&!(prev&&prev.keys[0][0]%12===rc)){if(now-(o.cq||0)>45){o.cq=now;o.an.getFloatFrequencyData(o.f);const k=classes(o.f,sr/o.an.fftSize,tu-sh,sh),y=pitch(t.subarray(L-1536*2),sr),yc=y<0?-1:((Math.round(y-tu)%12)+12)%12;const f=y<0?9:Math.abs(y-tu-Math.round(y-tu)),ok=yc===rc&&f<(own||tun.length>2?.2:.4)&&Math.abs(y-(o.cy||0))<.06&&k.loud.has(rc);o.cy=y;o.cs=ok?(o.cs||0)+1:0;if(o.cs>=6){o.sr=now;o.cs=0}}}else o.cs=0;
+  o.hw=!hit&&wrong&&since>500&&wrong===o.wb?(o.hw||0)+1:0;o.wb=wrong;
+  return{ok:!!o.sr,got:o.hw>=5?NM[wrong%12]:''}}
 function hear(){
   const o=mic,x=list()[st.i],want=x.keys.map(k=>k[0]%12);
   o.an.getFloatTimeDomainData(o.t);
@@ -495,6 +509,7 @@ function hear(){
       if(fam&&!jump&&!two){if(o.off!=null&&!own){tun.push(o.off);if(tun.length>9)tun.shift();try{localStorage.setItem('piano-tune',JSON.stringify(tun))}catch(z){}}o.lp=o.m;o.km=o.wr=0;if(own){o.oc=[...(o.oc||[]),o.a].slice(-3);if(o.oc.length===3&&o.oc.every(v=>v===o.oc[0]))own.o=o.oc[0]}else oct.push(o.a);if(oct.length>10)oct.shift();try{localStorage.setItem('piano-oct',JSON.stringify(oct))}catch(z){}}o.lv=o.lv?o.lv*.8+e*.2:e;o.nh=o.yh=0;
       if(st.i===0)o.t0=now;if(jump)st.i=nj;
       if(st.i===0||!o.tm)o.tm=[];o.tm[st.i]=now;
+      if(two){const n=list()[st.i];if(st.i===0)o.lt=o.lc=0;if(n.lk){o.lt++;const ok=!!o.sl&&now-o.sl<900;if(ok)o.lc++;o.want={l:n.lk[0],at:now,ok};o.h3=0}}
       o.gap=Math.max(80,Math.min(600,list()[st.i].b*300)); // no second press sooner than half the note's real length
       o.last=list()[st.i].keys.map(k=>k[0]%12).join();o.hits=0;o.low=q;o.at=now;o.fresh=false;
       const n=list()[st.i],sec=o.t0?(now-o.t0)/1000:0;holdOff();if(n.b>=2)holdOn(st.i,n.b*600*[2,4/3,1][Math.min(2,stars(st.p))]);
@@ -511,6 +526,7 @@ function finish(sec){
   if(loop){st.i=0;const ok=sec&&sec<=list().slice(0,-1).reduce((a,x)=>a+x.b*.6,0)*2*1.45+.8;if(ok){loop.n++;pr.pts+=5}
     if(loop.n>=3){loop=null;delete hard[key()];saveHard();keep();draw();tell('3 good times! Now play the whole line again. Play '+list()[0].n+'.');toast('★','The hard part is getting easy. +5 points. Now play the whole line.');return}
     keep();draw();tell(ok?'Good! +5 points. '+loop.n+' of 3. Again: play '+list()[0].n+'.':'Good, you finished it. Now a little faster, without stopping. Play '+list()[0].n+'.');return}
+  const lh=hm()===2&&mic&&mic.lt?' Left hand heard: '+mic.lc+' of '+mic.lt+'.'+(mic.lc<mic.lt/2?' If you did play them, the low notes are just hard for me to hear.':''):'';
   const sl=mic&&mic.tm?slowest(mic.tm):null;if(sl!==null){hard[key()]=sl;saveHard()}
   const slow=sl!==null?' Slowest part: '+names(Math.max(0,sl-2),Math.min(full().length-1,sl+1))+'. Tap Repeat the hard part to practise it.':'';
   if(!sec){st.i=0;draw();tell('Finished. To earn points, start from the first note.');return}
@@ -520,7 +536,7 @@ function finish(sec){
   if(inDay)st.i=0;
   else if(won){const e=step(true);t+=e===1?(isOpen(st.p)?S[st.s].steps[st.p][0]+' is open!':'Next, get 3 stars on this line with your right hand.'):'You finished '+S[st.s].n+['',' with your left hand',' with both hands'][hm()]+'!'}else st.i=0;
   if(now<3)t+='Your time: '+sec.toFixed(1)+' s. '+(q>had?SPD[q-1]+' star! ':'')+'Next star: '+goalNext(k,now).toFixed(1)+' s or less.';
-  if(more)t+=' '+more;if(now<3||q<3)t+=slow;
+  if(more)t+=' '+more;t+=lh;if(now<3||q<3)t+=slow;
   keep();draw();tell(t+' Play '+list()[0].n+'.');
   const R=$('res');R.querySelector('b').textContent='★'.repeat(now)+'☆'.repeat(3-now);R.querySelector('span').textContent=t;R.hidden=false;clearTimeout(rt);rt=setTimeout(()=>{R.hidden=true},5000)}
 const goalNext=(k,h)=>{if(hm())return goalAt(h+1);const [a,b]=k.split('-').map(Number);return S[a].steps[b][1].slice(0,-1).reduce((z,x)=>z+x.b*.6,0)*[2,4/3,1][h]*1.45+.6};
