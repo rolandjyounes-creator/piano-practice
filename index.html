@@ -141,6 +141,7 @@ body.bothh:not(.wide) #kbl div{height:112px}body.bothh.play:not(.wide) #kb{heigh
 @media (orientation:landscape) and (max-height:560px){#fkb{grid-template-columns:1fr 1fr;gap:8px 0}#fkb div{height:84px}#fmsg{min-height:0;font-size:16px;padding:7px 12px}#flet{grid-template-columns:repeat(12,1fr)}}
 #staff .hit{fill:transparent}
 #rep:empty{pointer-events:none}.wide.play #rep:empty{display:none}#val,#air{cursor:pointer}
+#kb.rz .w:not(.lz){background:#b9b2a8;color:#5b5348}#kb.rz .w:not(.lz) small{color:#5b5348}#staff.ld .n{opacity:.75}#staff.ld .n.past{opacity:.35}#staff.ld .n.now1{opacity:1}
 </style>
 <section class="tips"><h2>How to use it</h2><ul>
 <li>Press <b>Next</b>, look at the yellow keys, then press the same keys on your real keyboard.</li>
@@ -155,7 +156,7 @@ body.bothh:not(.wide) #kbl div{height:112px}body.bothh.play:not(.wide) #kb{heigh
 <li>The key with a yellow outline is the next one.</li>
 <li><b>Long notes:</b> for a note of 2 counts or more, the yellow drains away after you press it. Hold the key until the yellow is gone. If you go on early, the page still follows you.</li>
 <li><b>Tune my keyboard:</b> do this once. Play the 8 white keys from C to C, and the page learns how your keyboard sounds. It then follows you better and ignores more voices. Use the piano sound (000) and no rhythm while you tune. After that you can try other sounds and a soft rhythm. Tune again if you change the keyboard, its octave or its transpose.</li>
-<li><b>Left hand (optional):</b> under the speeds, choose Right, Left or Both. First learn a song with Right. Then play Left alone: a few low, slow notes. Then Both: blue is the left hand, yellow is the right. The page moves on when it hears the right hand, and at the end it tells you how many left notes it heard. Your left hand sits close to your right hand. The blue bars under the music lines show when to press and how long to hold: press where a bar starts, lift where it ends. Any octave is fine. If your keyboard has a chord or accompaniment mode, turn it off, or the left side plays chords instead of notes. The stars for each are counted separately, so nothing you did is lost. Tune your keyboard first, and use the piano sound (000) with no rhythm.</li>
+<li><b>Left hand (optional):</b> under the speeds, choose Right, Left or Both. First learn a song with Right. Then play Left alone: a few slow notes. The music and the words walk along while you hold each key, and Play for me plays the melody with it. Then Both: blue is the left hand, yellow is the right. The page moves on when it hears the right hand, and at the end it tells you how many left notes it heard. Your left hand sits close to your right hand. The blue bars under the music lines show when to press and how long to hold: press where a bar starts, lift where it ends. Any octave is fine. If your keyboard has a chord or accompaniment mode, turn it off, or the left side plays chords instead of notes. The stars for each are counted separately, so nothing you did is lost. Tune your keyboard first, and use the piano sound (000) with no rhythm.</li>
 <li><b>Repeat the hard part:</b> practise a few notes instead of the whole line. The page picks the place where you stopped or were slowest. To choose it yourself, tap Repeat the hard part, then tap the first and last note in the list. Play it 3 good times and you go back to the whole line.</li>
 <li><b>Sideways view:</b> Listen to me fills the screen sideways. Turn your phone on its side. It works even if rotation is locked on your phone. If you like it better standing up, tap Upright view.</li>
 <li><b>Which black keys?</b> Black keys come in pairs (2) and groups of 3. Count them from the right end of your keyboard. In almost every song, your left hand is at the 3rd pair and the 3rd group of 3.</li>
@@ -173,6 +174,7 @@ body.bothh:not(.wide) #kbl div{height:112px}body.bothh.play:not(.wide) #kb{heigh
 <li><b>أبانا الذي:</b> an ancient chant. Hold the first long note while you sing the first words freely, then play the short notes for the last words.</li>
 <li><b>ليلة الميلاد هيا:</b> the tune is Regent Square by Henry Smart (1867). Type the words from your book in the white box, one row for each line.</li>
 <li><b>البنت الشلبية:</b> the traditional folk tune, written out by <a href="https://octunes.blogspot.com/2011/10/bint-el-shalabiya.html">Jack Campin</a>. Singers may change small notes. Add the words yourself in the white box.</li>
+<li><b>Screen turns dark?</b> The page asks your phone to stay awake while it listens or plays. If it still goes dark, turn off Low Power Mode, or set Auto-Lock to Never in Settings, Display &amp; Brightness, while you practise.</li>
 <li>No sound? Turn off silent mode on your phone and raise the volume.</li></ul>
 <div class="row" style="margin-top:20px"><button id="open">Open all lines</button><button id="reset">Reset my points</button></div></section>
 <dialog id="find" aria-labelledby="fh"><div class="hd"><h2 id="fh">Find a key</h2><button id="fx">Close</button></div><p id="fmsg" role="status"></p><div id="fkb"></div><p class="fl">Or tap a letter to see where it is:</p><div id="flet"></div></dialog>
@@ -231,10 +233,10 @@ const mineGet=()=>{const n=S[st.s].n;return n.startsWith('Mouranatah')?pr.words|
 const syl=(t,at,dur)=>{if(/[\u0600-\u06ff]/.test(t))dur=0;const a=t.split(' ');let cur=at;while(cur>0&&a[cur]==='~')cur--;let end=cur+1;while(a[end]==='~')end++;
   return a.map((q,i)=>q==='~'?'':`<span class="${i<cur?'was':i===cur?(dur&&at===cur?'is run':'is'):''}"${i===cur&&dur?` style="--d:${dur}ms"`:''}>${q.replace(/-$/,'')}</span>${q.endsWith('-')?'':' '}`).join('')};
 function lyrics(){
-  const a=list(),x=a[st.i],E=$('ly');const own=S[st.s].own||(S[st.s].n==='Mouranatah'?4:0);$('mine').hidden=!own;if(own&&$('own').dataset.s!==String(st.s)){$('own').dataset.s=st.s;$('own').value=mineGet();$('mine').querySelector('label').textContent='Words of '+S[st.s].n+': type or paste them, one row for each of the '+own+' lines'}E.hidden=!x.ly&&!x.own;
-  if(x.ly){let nx=a.slice(st.i+1).find((y,i)=>y.at===0);let dur=0;if(timer){let b=x.b;const t=x.ly.split(' ');for(let j=1;t[x.at+j]==='~';j++)b+=a[st.i+j]?a[st.i+j].b:0;dur=b*beat()}
+  const [a,cu]=music(),x=a[cu],E=$('ly');const own=S[st.s].own||(S[st.s].n==='Mouranatah'?4:0);$('mine').hidden=!own;if(own&&$('own').dataset.s!==String(st.s)){$('own').dataset.s=st.s;$('own').value=mineGet();$('mine').querySelector('label').textContent='Words of '+S[st.s].n+': type or paste them, one row for each of the '+own+' lines'}E.hidden=!x.ly&&!x.own;
+  if(x.ly){let nx=a.slice(cu+1).find((y,i)=>y.at===0);let dur=0;if(timer&&hm()!==1){let b=x.b;const t=x.ly.split(' ');for(let j=1;t[x.at+j]==='~';j++)b+=a[cu+j]?a[cu+j].b:0;dur=b*beat()}
     E.innerHTML='<p>'+syl(x.ly,x.at,dur)+'</p><p class="nx">'+(nx?syl(nx.ly,-1,0):'')+'</p>'}
-  else if(x.own){const w=mineGet().split('\n').map(q=>q.trim()).filter(Boolean),y=a.slice(st.i).find(q=>q.own!==x.own);E.innerHTML='<p><span class="is"></span></p><p class="nx"></p>';
+  else if(x.own){const w=mineGet().split('\n').map(q=>q.trim()).filter(Boolean),y=a.slice(cu).find(q=>q.own!==x.own);E.innerHTML='<p><span class="is"></span></p><p class="nx"></p>';
     E.querySelector('span').textContent=w[x.own-1]||'';E.querySelector('.nx').textContent=w.length?(y?w[y.own-1]||'':''):'Add the words below to see them here.'}
 }
 tune('Warm-up',12,1,['8:1:1 7:2:1 6:3:1 5:4:1 4:5:1','4:5:1 5:4:1 6:3:1 7:2:1 8:1:1'],[0,1]);const WARM=S.length-1;
@@ -365,7 +367,7 @@ function tone(n,d,tap){
   [[1,.2],[2,.07],[3,.025]].forEach(([h,a])=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=f*h;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.008);g.gain.exponentialRampToValueAtTime(.0004,t+d/h**.5);o.connect(g).connect(A.destination);o.start(t);o.stop(t+d+.05)})}catch(e){}
 }
-const sound=()=>{const x=list()[st.i];x.keys.forEach(k=>tone(k[0],Math.max(.7,Math.min(2.4,x.b*beat()/1000))));if(x.lk)tone(x.lk[0],2.6)};
+let mel=[];const sound=()=>{const x=list()[st.i];mel.forEach(clearTimeout);mel=[];if(timer&&hm()===1){const g=guide(),a=g.ix[st.i],z=g.ix[st.i+1]??g.B.length;let t=0;for(let i=a;i<z;i++){const n=g.B[i];mel.push(setTimeout(()=>tone(n.keys[0][0],Math.max(.5,n.b*beat()/1000)),t*beat()+(i===a?0:0)));t+=n.b}}x.keys.forEach(k=>tone(k[0],Math.max(.7,Math.min(2.4,x.b*beat()/1000))));if(x.lk)tone(x.lk[0],2.6)};
 const btn=(el,a,cur,fn)=>{el.innerHTML=a.map((x,i)=>`<button aria-pressed="${i===cur}">${x}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>fn(i))};
 // A note of 2 counts or more stays on screen after it is pressed, and its yellow drains away while it should be held.
 let hold=null;
@@ -388,8 +390,15 @@ function calNote(o,b,e){
 function calEnd(){if(cal){Object.assign(st,cal.back);cal=null}}
 function holdOn(i,ms){clearInterval(hold&&hold.id);hold={i,ms,at:performance.now(),b:list()[i].b};hold.id=setInterval(drain,40)}
 function holdOff(){if(hold){clearInterval(hold.id);hold=null}}
+// Left alone still shows the melody and the words of the song: guide() gives them, and the note the song has reached while the left key is held.
+function guide(){const F=S[st.s].alt[2][st.p][1],at=[];F.forEach((n,i)=>{if(n.lk)at.push(i)});let a=0,z=F.length;if(looping()){a=at[loop.a];z=at[loop.b+1]??F.length}
+  const B=F.slice(a,z),ix=at.filter(i=>i>=a&&i<z).map(i=>i-a),i=hold?hold.i:st.i;let j=ix[i]??0;const end=(ix[i+1]??B.length)-1;
+  if(hold){let t=(performance.now()-hold.at)/hold.ms*hold.b+.02;while(j<end&&t>=B[j].b){t-=B[j].b;j++}}
+  return{B,j,ix}}
+const music=()=>{if(hm()===1){const g=guide();return[g.B,g.j]}return[list(),st.i]};
 function drain(){if(!hold)return;const q=Math.max(0,1-(performance.now()-hold.at)/hold.ms);$('kb').style.setProperty('--l',(q*100).toFixed(1)+'%');
   const c=$('say').lastChild,t='Keep holding: '+Math.max(1,Math.ceil(q*hold.b));if(c&&c.textContent!==t)c.textContent=t;
+  if(hm()===1){const n=Math.max(1,Math.ceil(q*hold.b)),e=$('kb').querySelector('.hd em'),j=guide().j;if(e&&e.textContent!=='hold '+n)e.textContent='hold '+n;if(j!==hold.j){hold.j=j;lyrics();staff()}}
   if(!q&&!timer){holdOff();if(!flush()){draw();tell('Now play '+list()[st.i].n)}}}
 function flush(){if(!mic||mic.pend==null)return false;const z=mic.pend;mic.pend=null;holdOff();finish(z);return true}
 function draw(){if(!hold)return paint();const q=st.i;st.i=hold.i;try{paint()}finally{st.i=q}drain()}
@@ -399,7 +408,7 @@ const GL={clef:'M376 415C374 427 376 428 382 434C398 449 419 470 438 491C522 583
 let staffKey='',staffX=[],staffW=0;
 const SPC=9,LET='CDEFGAB';
 function staff(){
-  const s=S[st.s],A=list(),K=key()+(looping()?'r'+loop.a+'-'+loop.b:''),box=$('staff');
+  const s=S[st.s],[A,cu]=music(),K=key()+(looping()?'r'+loop.a+'-'+loop.b:''),box=$('staff');
   if(K!==staffKey){staffKey=K;
     const all=s.steps.flatMap(t=>t[1].flatMap(n=>n.keys.map(k=>k[0]))),sh=SHIFT(all),pos=m=>{const n=NM[(m+sh)%12];return[(Math.floor((m+sh)/12)-1)*7+LET.indexOf(n[0])-30,n[1]==='♯'?'s':n[1]?'f':'']};
     const P=A.flatMap(n=>n.keys.map(k=>pos(k[0])[0])),hi=Math.max(8,...P),lo=Math.min(0,...P),top=Math.max(1.6,(hi-8)/2+1),H=(4+top+Math.max(1.8,-lo/2+1))*SPC,base=(4+top)*SPC,y=p=>base-p*SPC/2,g=(k,x,yy)=>`<path d="${GL[k]}" transform="translate(${x.toFixed(1)} ${yy.toFixed(1)}) scale(${SPC/250} ${-SPC/250})"/>`;
@@ -412,11 +421,11 @@ function staff(){
         for(let l=-2;l>=p;l-=2)o+=`<path class="lg" d="M${x-3} ${y(l)}h${hw+6}"/>`;for(let l=10;l<=p;l+=2)o+=`<path class="lg" d="M${x-3} ${y(l)}h${hw+6}"/>`}
       if(head!=='w'){const X=up?x+hw-.6:x+.6,e=up?y(q.at(-1)[0])-3.4*SPC:y(q[0][0])+3.4*SPC;o+=`<path class="stm" d="M${X} ${up?y(q[0][0])-1.5:y(q.at(-1)[0])+1.5}V${e}"/>`;if(b<1)o+=g((b<=.375?'s':'f')+(up?'u':'d'),X-.6,e)}
       out+=`<g class="n">${o}<rect class="hit" x="${x-9}" y="0" width="${hw+22}" height="${H.toFixed(0)}"/></g>`;x+=hw+(b<1?17:15+9*Math.min(b,4))});
-    staffW=x+6;const HB=hm()===2?28:0;if(HB){let j=-1,o='';const end=i=>{const a=staffX[j]-3,b=(i<A.length?staffX[i]-8:x);o+=`<g class="lb" data-a="${j}" data-b="${i}"><rect x="${a}" y="${H+3}" width="${Math.max(14,b-a)}" height="21" rx="6"/><text x="${a+6}" y="${H+19}">${NM[A[j].lh[0]%12]}</text></g>`};A.forEach((n,i)=>{if(n.lk){if(j>=0)end(i);j=i}});if(j>=0)end(A.length);out+=o}
+    staffW=x+6;const HB=hm()?28:0;if(HB){let j=-1,o='';const end=i=>{const a=staffX[j]-3,b=(i<A.length?staffX[i]-8:x);o+=`<g class="lb" data-a="${j}" data-b="${i}"><rect x="${a}" y="${H+3}" width="${Math.max(14,b-a)}" height="21" rx="6"/><text x="${a+6}" y="${H+19}">${NM[A[j].lh[0]%12]}</text></g>`};A.forEach((n,i)=>{if(n.lk){if(j>=0)end(i);j=i}});if(j>=0)end(A.length);out+=o}
     const ln=(a,b)=>[0,2,4,6,8].map(l=>`<path class="ln" d="M${a} ${y(l)}H${b}"/>`).join('');
     box.innerHTML=`<svg width="100%" height="${(H+HB).toFixed(0)}" aria-hidden="true">${ln(0,2000)}<g id="stN">${out}</g><rect width="40" height="${(H+HB).toFixed(0)}" class="ms"/>${ln(0,40)}${g('clef',7,y(2))}</svg>`}
-  const w=box.clientWidth||360,N=$('stN');N.style.transform='translateX('+Math.min(0,Math.max(Math.min(0,w-staffW),w*.36-staffX[st.i])).toFixed(1)+'px)';
-  [...N.querySelectorAll('.n')].forEach((e,i)=>e.setAttribute('class','n'+(i<st.i?' past':i===st.i?' now1':'')));[...N.querySelectorAll('.lb')].forEach(e=>e.setAttribute('class','lb'+(st.i>=+e.dataset.b?' past':st.i===+e.dataset.a?' gg':st.i>+e.dataset.a?' hd':'')))}
+  const w=box.clientWidth||360,N=$('stN');N.style.transform='translateX('+Math.min(0,Math.max(Math.min(0,w-staffW),w*.36-staffX[cu])).toFixed(1)+'px)';
+  [...N.querySelectorAll('.n')].forEach((e,i)=>e.setAttribute('class','n'+(i<cu?' past':i===cu?' now1':'')));[...N.querySelectorAll('.lb')].forEach(e=>e.setAttribute('class','lb'+(cu>=+e.dataset.b?' past':cu===+e.dataset.a&&!(hm()===1&&hold)?' gg':cu>=+e.dataset.a?' hd':'')))}
 function paint(){
   fix();const s=S[st.s],x=list()[st.i],on=new Map(x.keys),y=list()[st.i+1],nxt=x.keys.length===1&&y&&!on.has(y.keys[0][0])?y.keys[0][0]:0;
   if(!CATS[st.c]||!CATS[st.c][1].includes(st.s)&&CATS.some(q=>q[1].includes(st.s)))st.c=Math.max(0,CATS.findIndex(q=>q[1].includes(st.s)));const O=CATS[st.c][1];
@@ -429,18 +438,22 @@ function paint(){
   [...$('steps').children].forEach((b,i)=>b.setAttribute('aria-disabled',!isOpen(i)));$('pts').textContent=pr.pts+' points';$('open').hidden=pr.all;
   const h=stars(st.p);$('goal').textContent=h>=3?'3 stars done. Play it again for more points.':'Next star ('+SPD[h]+'): play it in '+goalAt(h+1).toFixed(1)+' seconds or less.';
   $('bar').firstChild.textContent=s.n+', '+s.steps[st.p][0]+(td>=0&&pr.day?' ('+(Math.min(pr.day.n[td]+1,NEED[td]))+' of '+NEED[td]+')':'');today();if(loop&&!looping())loop=null;$('hardb').hidden=!!cal||full().length<6;$('hardb').textContent=loop?'Stop repeating':'Repeat the hard part';$('hardb').setAttribute('aria-pressed',!!loop);$('hp').hidden=!loop;$('goal').hidden=!!loop;if(loop){$('hpt').textContent='Repeating: '+names(loop.a,loop.b)+(mic?'. Good times: '+loop.n+' of 3':'. Tap Listen to me to play it, or Play for me to hear it.');$('bar').firstChild.textContent='Hard part, '+loop.n+' of 3'}
-  const leftKey=(v,l,n)=>{const on=x.lk&&x.lk[0]===v,hd=!on&&x.lh&&x.lh[0]===v,nx=!on&&!hd&&nk&&nk[0]===v&&nl<2;
-    return`<button class="w lz${on?' lon':hd?' hd'+(mic&&mic.want&&mic.want.ok?' ok':''):nx?' lnx':''}" data-m="${v}" aria-label="Left hand ${l}, key ${n}">${on?`<span class="f">${x.lk[1]}</span>`:N>16&&one?'':hd?'<em>hold</em>':nx?'<em>next</em>':''}${l}<small>${n}</small></button>`};
-  const two=hm()===2,span=two?s.pos[0]-s.hi+1:0,one=two&&(document.body.classList.contains('wide')||span<=15),[LO,HI]=hm()===1?s.pos:one?[s.pos[0],s.hi]:[s.lo,s.hi],N=LO-HI+1;let w='',k='';
-  const nl=two?list().slice(st.i+1).findIndex(n=>n.lk):-1,nk=nl>=0?list()[st.i+1+nl].lk:null;
-  for(let n=LO;n>=HI;n--){const v=midi(n),i=LO-n,l=L[(n-1)%7],F=on.get(v);if(one&&n>=s.pos[1]){w+=leftKey(v,l,n);if('CDFGA'.includes(l)&&n>HI&&n>s.pos[1]){k+=`<button class="k" data-m="${v+1}" aria-label="Left ${l} sharp" style="width:${62/N}%;left:${(i+1)*100/N-31/N}%"></button>`}else if('CDFGA'.includes(l)&&n>HI){const G=on.get(v+1);k+=`<button class="k${G?' on'+(hold?' dr':''):v+1===nxt?' nx':''}" data-m="${v+1}" aria-label="${l} sharp" style="width:${62/N}%;left:${(i+1)*100/N-31/N}%">${G?`<span class="f">${G}</span>`:''}</button>`}continue}
-    w+=`<button class="w${F?' on'+(hold?' dr':''):v===nxt?' nx':''}" data-m="${v}" aria-label="${l}, key ${n}">${F?`<span class="f">${F}</span>`:''}${l}<small>${n}</small></button>`;
-    if('CDFGA'.includes(l)&&n>HI){const G=on.get(v+1);k+=`<button class="k${G?' on'+(hold?' dr':''):v+1===nxt?' nx':''}" data-m="${v+1}" aria-label="${l} sharp" style="width:${62/N}%;left:${(i+1)*100/N-31/N}%">${G?`<span class="f">${G}</span>`:''}</button>`}}
+  const lp=hm()===1?{lk:hold?null:x.keys[0],lh:x.keys[0]}:x;
+  const leftKey=(v,l,n)=>{const on=lp.lk&&lp.lk[0]===v,hd=!on&&lp.lh&&lp.lh[0]===v,nx=!on&&!hd&&nk&&nk[0]===v&&(hm()===1||nl<2);
+    return`<button class="w lz${on?' lon':hd?' hd'+(mic&&mic.want&&mic.want.ok?' ok':''):nx?' lnx':''}" data-m="${v}" aria-label="Left hand ${l}, key ${n}">${on?`<span class="f">${lp.lk[1]}</span>`:N>16&&one&&!left?'':hd?'<em>hold</em>':nx?'<em>next</em>':''}${l}<small>${n}</small></button>`};
+  const left=hm()===1,two=hm()===2,wd=document.body.classList.contains('wide'),span=two?s.pos[0]-s.hi+1:0,one=left||two&&(wd||span<=15),[LO,HI]=one?[s.pos[0],left?Math.max(s.hi,s.pos[0]-13):s.hi]:[s.lo,s.hi],N=LO-HI+1;let w='',k='';
+  const nl=two?list().slice(st.i+1).findIndex(n=>n.lk):-1,nk=nl>=0?list()[st.i+1+nl].lk:left&&hold&&y?y.keys[0]:null;if(left)on.clear();const sh=left?0:nxt;$('kb').classList.toggle('rz',left);
+  for(let n=LO;n>=HI;n--){const v=midi(n),i=LO-n,l=L[(n-1)%7],F=on.get(v);if(one&&n>=s.pos[1]){w+=leftKey(v,l,n);if('CDFGA'.includes(l)&&n>HI&&n>s.pos[1]){k+=`<button class="k" data-m="${v+1}" aria-label="Left ${l} sharp" style="width:${62/N}%;left:${(i+1)*100/N-31/N}%"></button>`}else if('CDFGA'.includes(l)&&n>HI){const G=on.get(v+1);k+=`<button class="k${G?' on'+(hold?' dr':''):v+1===sh?' nx':''}" data-m="${v+1}" aria-label="${l} sharp" style="width:${62/N}%;left:${(i+1)*100/N-31/N}%">${G?`<span class="f">${G}</span>`:''}</button>`}continue}
+    w+=`<button class="w${F?' on'+(hold?' dr':''):v===sh?' nx':''}" data-m="${v}" aria-label="${l}, key ${n}">${F?`<span class="f">${F}</span>`:''}${l}<small>${n}</small></button>`;
+    if('CDFGA'.includes(l)&&n>HI){const G=on.get(v+1);k+=`<button class="k${G?' on'+(hold?' dr':''):v+1===sh?' nx':''}" data-m="${v+1}" aria-label="${l} sharp" style="width:${62/N}%;left:${(i+1)*100/N-31/N}%">${G?`<span class="f">${G}</span>`:''}</button>`}}
   $('kb').innerHTML=w+k;queueMicrotask(marks);
-  $('hbox').hidden=!s.alt;if(s.alt)btn($('hands'),['Right','Left','Both'],hm(),i=>{stop();td=-1;st.h=i;st.i=0;draw();tell(['','Left hand only: slow, low notes. Hold each one for its counts.','Blue is your left hand, yellow is your right. Your left hand sits just left of your right hand. When a key turns strong blue, press it together with the yellow one. When it says hold, keep it down.'][i])});
-  $('hz').hidden=!one;if(one){const f=(s.pos[0]-s.pos[1]+1)*100/N;$('hz').innerHTML=`<span class="lf" style="width:${f}%">Left hand</span><span>Right hand</span>`}
-  $('staff').hidden=hm()===1;document.body.classList.toggle('bothh',hm()===2);const K2=$('kbl');K2.hidden=!two||one;document.body.classList.toggle('onekb',one);
-  $('kbr').hidden=!two||one;$('name').classList.toggle('two',hm()===2);
+  $('hbox').hidden=!s.alt;if(s.alt)btn($('hands'),['Right','Left','Both'],hm(),i=>{stop();td=-1;st.h=i;st.i=0;draw();tell(['','Left hand alone. Press the blue key and hold it while the music walks along. When the blue bar ends, change to the next key.','Blue is your left hand, yellow is your right. Your left hand sits just left of your right hand. When a key turns strong blue, press it together with the yellow one. When it says hold, keep it down.'][i])});
+  $('hz').hidden=!one;if(one){const f=(s.pos[0]-s.pos[1]+1)*100/N;$('hz').innerHTML=`<span class="lf" style="width:${f}%">Left hand</span><span>${left?'Right hand rests':'Right hand'}</span>`}
+  $('staff').classList.toggle('ld',left);document.body.classList.toggle('bothh',hm()>0);const K2=$('kbl');K2.hidden=!two||one;document.body.classList.toggle('onekb',one);
+  $('kbr').hidden=!two||one;$('name').classList.toggle('two',hm()>0);
+  if(left){const k=x.keys[0],n=s.pos[0]-[0,1,2,3,4].find(i=>midi(s.pos[0]-i)===k[0]),f=['','thumb','pointer','middle','ring finger','pinky'][k[1]],c=x.b+' count'+(x.b===1?'':'s');
+    $('name').innerHTML=`<span class="lf${hold?'':' gg'}"><small>${hold?'Left: hold':'Left: press'}</small>${x.n}</span>`;
+    $('say').innerHTML=`<span class="lf">${hold?'Keep '+x.n+' down.'+(y?' Then '+y.n+'.':''):'Press '+x.n+' with your '+f+' and hold it '+c+'. Key '+n+', '+GRP(n)+'.'}</span><span>${x.cue}</span>`}
   if(hm()===2){let h='',bk='';const M=s.pos[0]-s.pos[1]+1;for(let n=s.pos[0];n>=s.pos[1];n--){const v=midi(n),i=s.pos[0]-n,l=L[(n-1)%7];
       h+=leftKey(v,l,n);if('CDFGA'.includes(l)&&n>s.pos[1])bk+=`<button class="k" data-m="${v+1}" aria-label="Left ${l} sharp" style="width:${62/M}%;left:${(i+1)*100/M-31/M}%"></button>`}
     K2.innerHTML='<p>Left hand</p><div>'+h+bk+'</div>';
@@ -452,10 +465,10 @@ function paint(){
   $('rep').innerHTML=tot>1?`Press ${x.n} ${tot} times <span aria-label="${no} done">${Array.from({length:tot},(_,i)=>`<i class="${i<no?'d':''}"></i>`).join('')}</span>`:'';
   lyrics();staff();
   $('cal').textContent=own?'Keyboard tuned ✓ Tune again':'Tune my keyboard';if(cal)$('goal').textContent='Press the 8 white keys, one at a time. Lift each finger before the next key.';
-  $('play').textContent=timer?'Stop':'Play for me';
+  $('play').textContent=timer?'Stop':'Play for me';awake();
   try{localStorage.setItem('piano',JSON.stringify(st))}catch(e){}
 }
-function stop(){if(cal){calEnd();if(mic){mic.wait=false}}flush();holdOff();clearTimeout(timer);timer=0;if(mic){mic.last='';mic.hits=0;mic.t0=0;mic.wait=false;mic.fresh=false}}
+function stop(){if(cal){calEnd();if(mic){mic.wait=false}}flush();holdOff();clearTimeout(timer);timer=0;mel.forEach(clearTimeout);mel=[];if(mic){mic.last='';mic.hits=0;mic.t0=0;mic.wait=false;mic.fresh=false}}
 function run(){holdOff();if(list()[st.i].b>=2)holdOn(st.i,list()[st.i].b*beat());timer=setTimeout(()=>{st.i=(st.i+1)%list().length;run();draw();sound()},list()[st.i].b*beat())}
 const move=d=>{stop();if(loop){st.i=(st.i+d+list().length)%list().length;draw();sound();return}if(d>0){if(st.i===list().length-1&&td>=0){st.i=0;const m=count();keep();draw();tell(m);return}step(isOpen(st.p+1))}else st.i=Math.max(0,st.i-1);draw();sound()};
 $('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);
@@ -484,6 +497,15 @@ const where=m=>{const k=keyOf(m);return!k?'':NM[m%12]+(k[1]?' is the black key j
 let mk=null,mkT=0;
 const marks=()=>{document.querySelectorAll('.case .mk').forEach(e=>e.classList.remove('mk'));if(mk)for(const v of mk)document.querySelectorAll('.case [data-m="'+v+'"]').forEach(e=>e.classList.add('mk'))};
 function mark(a,t){mk=a;marks();tell(t);clearTimeout(mkT);mkT=setTimeout(()=>{mk=null;marks()},5000)}
+// Keep the screen on while the page listens or plays, because nobody touches it then.
+let lock=null,locking=false;
+async function awake(){
+  const want=(!!mic||!!timer||$('find').open)&&!document.hidden;
+  if(!want){if(lock){const l=lock;lock=null;l.release().catch(()=>{})}return}
+  if(lock||locking||!navigator.wakeLock)return;locking=true;
+  try{const l=await navigator.wakeLock.request('screen');l.addEventListener('release',()=>{if(lock===l)lock=null});lock=l}catch(e){}finally{locking=false}
+}
+setInterval(awake,3000);document.addEventListener('visibilitychange',awake);
 // Sideways is the normal view for listening. On an upright phone the page turns itself, so it also works with rotation lock on.
 let upright=false;try{upright=localStorage.getItem('practice-upright')==='1'}catch(e){}
 function shape(){
@@ -720,7 +742,7 @@ $('findb').onclick=async()=>{if(mic)endMic();stop();draw();fShow([],'Asking to u
   catch(e){if(fOpen)fShow([],'I cannot hear your keyboard here, because the microphone is not allowed. You can still tap a letter.')}finally{busyMic=false}};
 $('fx').onclick=()=>$('find').close();$('find').addEventListener('close',fStop);
 // Tap a note on the music lines to see where it is.
-$('staff').onclick=e=>{const A=list();const q=e.target.closest('.lb');if(q){const n=A[+q.dataset.a].lh;mark([n[0]],'Left hand: '+where(n[0]));return}const g=e.target.closest('.n');if(!g)return;const b=[...$('stN').querySelectorAll('.n')].indexOf(g);if(!A[b])return;mark(A[b].keys.map(k=>k[0]),A[b].keys.map(k=>where(k[0])).join(' '))};
+$('staff').onclick=e=>{const A=music()[0];const q=e.target.closest('.lb');if(q){const n=A[+q.dataset.a].lh;mark([n[0]],'Left hand: '+where(n[0]));return}const g=e.target.closest('.n');if(!g)return;const b=[...$('stN').querySelectorAll('.n')].indexOf(g);if(!A[b])return;mark(A[b].keys.map(k=>k[0]),A[b].keys.map(k=>where(k[0])).join(' '))};
 $('pgb').onclick=()=>{stop();draw();progShow()};
 $('pgx').onclick=()=>$('prog').close();
 $('pgl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;stop();const p=S[i].steps.findIndex((t,p)=>(pr.stars[i+'-'+p]||0)<3);st.s=i;st.h=0;st.p=Math.max(0,p);st.i=0;$('prog').close();draw();scrollTo(0,0)};
